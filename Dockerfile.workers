@@ -1,0 +1,38 @@
+FROM node:24.22.1-alpine AS builder
+WORKDIR /app
+
+# Deps
+COPY package*.json turbo.json tsconfig.base.json ./
+COPY core/package*.json ./core/
+COPY core/prisma ./core/prisma
+COPY core/prisma.config.ts ./core/
+COPY apps/workers/package*.json ./apps/workers/
+RUN DATABASE_URL="postgresql://x:x@localhost:5432/x" npm ci
+
+# Source
+COPY core/src ./core/src
+COPY core/tsconfig.json ./core/
+COPY apps/workers/src ./apps/workers/src
+COPY apps/workers/tsconfig.json ./apps/workers/
+COPY apps/workers/tsconfig.build.json ./apps/workers/
+
+# Build
+RUN npm run build:core
+RUN cd apps/workers && npx tsc -p tsconfig.build.json
+
+# ─── Runtime ──────────────────────────────────────────────────────────────────
+FROM node:24.22.1-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./
+COPY scripts ./scripts
+COPY --from=builder /app/core/dist ./core/dist
+COPY --from=builder /app/core/prisma ./core/prisma
+COPY --from=builder /app/core/prisma.config.ts ./core/
+COPY --from=builder /app/core/package.json ./core/
+COPY --from=builder /app/apps/workers/dist ./apps/workers/dist
+COPY --from=builder /app/apps/workers/package.json ./apps/workers/
+
+CMD ["node", "apps/workers/dist/main.js"]

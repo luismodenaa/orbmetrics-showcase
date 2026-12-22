@@ -1,0 +1,40 @@
+FROM node:24.22.1-alpine AS builder
+WORKDIR /app
+
+# Deps
+COPY package*.json turbo.json tsconfig.base.json ./
+COPY core/package*.json ./core/
+COPY core/prisma ./core/prisma
+COPY core/prisma.config.ts ./core/
+COPY apps/api/package*.json ./apps/api/
+# DATABASE_URL dummy só para o prisma generate do postinstall (generate não conecta ao banco)
+RUN DATABASE_URL="postgresql://x:x@localhost:5432/x" npm ci
+
+# Source
+COPY core/src ./core/src
+COPY core/tsconfig.json ./core/
+COPY apps/api/src ./apps/api/src
+COPY apps/api/tsconfig.json ./apps/api/
+COPY apps/api/tsconfig.build.json ./apps/api/
+
+# Build core, then api apontando para core/dist
+RUN npm run build:core
+RUN cd apps/api && npx tsc -p tsconfig.build.json
+
+# ─── Runtime ──────────────────────────────────────────────────────────────────
+FROM node:24.22.1-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./
+COPY scripts ./scripts
+COPY --from=builder /app/core/dist ./core/dist
+COPY --from=builder /app/core/prisma ./core/prisma
+COPY --from=builder /app/core/prisma.config.ts ./core/
+COPY --from=builder /app/core/package.json ./core/
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY --from=builder /app/apps/api/package.json ./apps/api/
+
+EXPOSE 3333
+CMD ["node", "apps/api/dist/main.js"]

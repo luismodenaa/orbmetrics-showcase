@@ -1,0 +1,1 @@
+ALTER TABLE "ItemVariation" ADD COLUMN "cost" DOUBLE PRECISION;

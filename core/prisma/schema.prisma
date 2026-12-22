@@ -1,0 +1,2955 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ─────────────────────────────────────────────────────────────────────
+
+enum Marketplace {
+  MERCADO_LIVRE
+  SHOPEE
+  AMAZON
+  MAGALU
+}
+
+enum ShippingCostObservationEligibility {
+  ELIGIBLE
+  INELIGIBLE
+}
+
+enum ShippingCostObservationSource {
+  WEBHOOK
+  ORDERS_RECONCILE
+  AUDIT
+  SEED
+}
+
+enum ShippingCostPayerClass {
+  SELLER
+  BUYER
+  UNKNOWN
+}
+
+enum ShippingPackageSource {
+  LISTING_REGISTERED
+  SHIPMENT_REPORTED
+}
+
+enum ShippingCostSystemStatus {
+  SUSPECTED
+  CONFIRMED
+  DISMISSED
+}
+
+enum ShippingCostReviewStatus {
+  PENDING
+  VERIFIED
+  IGNORED
+}
+
+enum ShippingCostChangeDirection {
+  INCREASE
+  DECREASE
+}
+
+enum ShippingCostCauseHint {
+  PACKAGE_DIMENSIONS
+  WEIGHT
+  LOGISTIC_MODE
+  DISCOUNT
+  UNKNOWN
+}
+
+enum ShippingCostEvidenceRole {
+  TRIGGER
+  CONFIRMATION
+}
+
+enum AdsAuditRunKind {
+  ACCOUNT
+  CAMPAIGN
+  ITEM
+}
+
+enum AdsAuditRunStatus {
+  PENDING
+  FETCHING
+  RETRY_WAIT
+  READY_TO_PROMOTE
+  PROMOTING
+  COMPLETED
+  FAILED
+}
+
+enum NotificationType {
+  SYNC_COMPLETED
+  SYNC_FAILED
+  MARKETPLACE_CONNECTED
+  MARKETPLACE_DISCONNECTED
+  MARKETPLACE_ACTION_REQUIRED
+  ORDER_CANCELLED
+  PROMOTION_INVITE
+  PROMOTION_PROCESSING_COMPLETED
+  PROMOTION_PROCESSING_PARTIAL
+  PROMOTION_PROCESSING_FAILED
+  SUPPORT_TICKET_REPLY
+  SUPPORT_TICKET_RESOLVED
+  ADMIN_ANNOUNCEMENT
+  SALE_CONFIRMED
+  SALES_DIGEST_MORNING
+  SALES_DIGEST_EVENING
+}
+
+enum NotificationTone {
+  SERIOUS
+  CASUAL
+}
+
+enum SaleNotificationValue {
+  GROSS_AMOUNT
+  CONTRIBUTION_MARGIN
+}
+
+enum SalesDigestSlot {
+  MORNING
+  EVENING
+}
+
+enum NotificationDeliveryChannel {
+  EMAIL
+  WEB_PUSH
+}
+
+enum SalesDigestDeliveryStatus {
+  PENDING
+  PROCESSING
+  SENT
+  SKIPPED
+  FAILED
+}
+
+enum InAppAnnouncementStatus {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  ARCHIVED
+}
+
+enum InAppAnnouncementAudience {
+  ALL
+  SELECTED
+}
+
+enum PwaDisplayMode {
+  BROWSER
+  STANDALONE
+  FULLSCREEN
+  MINIMAL_UI
+}
+
+enum PwaPlatform {
+  IOS
+  ANDROID
+  DESKTOP
+  UNKNOWN
+}
+
+enum WebPushPermission {
+  DEFAULT
+  GRANTED
+  DENIED
+  UNSUPPORTED
+}
+
+enum WebPushSubscriptionStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum WebPushDispatchStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  SKIPPED
+  FAILED
+}
+
+enum WebPushDeliveryStatus {
+  PENDING
+  SENT
+  GONE
+  FAILED
+}
+
+enum MarketplaceAccountActionRequiredReason {
+  SHOPEE_SELLER_REGISTRATION_REQUIRED
+}
+
+enum PromotionMutationOperation {
+  CREATE
+  DUPLICATE
+  PARTICIPATE
+}
+
+enum PromotionMutationStatus {
+  QUEUED
+  CREATING_CAMPAIGN
+  APPLYING_ITEMS
+  SYNCING
+  COMPLETED
+  PARTIAL
+  FAILED
+}
+
+enum PromotionMutationItemStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum PromotionListingPriceRollbackStatus {
+  NOT_NEEDED
+  PENDING
+  ROLLED_BACK
+  SKIPPED_PRICE_CHANGED
+  FAILED
+}
+
+enum SupportTicketStatus {
+  OPEN
+  WAITING_ADMIN
+  WAITING_USER
+  RESOLVED
+  CLOSED
+}
+
+enum SupportTicketReason {
+  BILLING
+  SYNC_ISSUE
+  DATA_ERROR
+  FEATURE_REQUEST
+  ACCOUNT_ACCESS
+  INTEGRATION_PROBLEM
+  OTHER
+}
+
+enum SupportAuthorType {
+  USER
+  ADMIN
+  SYSTEM
+}
+
+enum SystemRole {
+  USER
+  ADMIN
+}
+
+enum BillingPlan {
+  START
+  PRO
+  SCALE
+}
+
+enum BillingInterval {
+  MONTHLY
+  ANNUAL
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  EXPIRED
+  REFUNDED
+}
+
+enum CaktoOrphanPaymentStatus {
+  AWAITING_RECONCILIATION
+  PROCESSING
+  REFUND_REQUESTED
+  REFUNDED
+  CHARGEBACK
+  RESOLVED
+  MANUAL_REVIEW
+}
+
+enum AuthChallengeType {
+  EMAIL_VERIFICATION
+  LOGIN_CHALLENGE
+  SOCIAL_LINK
+  EMAIL_CHANGE_CURRENT
+  EMAIL_CHANGE
+  ACCOUNT_DELETION
+  PASSWORD_RESET
+}
+
+enum AuthProvider {
+  GOOGLE
+  APPLE
+}
+
+enum TaxRegime {
+  SIMPLES_NACIONAL
+  LUCRO_PRESUMIDO
+  LUCRO_REAL
+}
+
+enum FinancialCategoryType {
+  REVENUE
+  EXPENSE
+}
+
+enum FinancialDreGroup {
+  REVENUE
+  DEDUCTION
+  COGS
+  VARIABLE_COST
+  OPERATING_EXPENSE
+  FINANCIAL_EXPENSE
+  WITHDRAWAL
+  OTHER
+}
+
+enum FinancialEntryType {
+  REVENUE
+  EXPENSE
+  WITHDRAWAL
+  ADJUSTMENT
+}
+
+enum FinancialEntryOrigin {
+  MANUAL
+  IMPORTED
+}
+
+enum FinancialEntryStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+enum FinancialRecurrenceFrequency {
+  MONTHLY
+}
+
+enum FinancialStatementGranularity {
+  MONTH
+}
+
+enum FinancialStatementStatus {
+  COMPLETE
+  PARTIAL
+  STALE
+}
+
+enum PrivacyRequestType {
+  ACCOUNT_DELETION
+  DATA_EXPORT
+}
+
+enum PrivacyRequestStatus {
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum CookieConsentAction {
+  ACCEPT_ALL
+  REJECT_NON_ESSENTIAL
+  SAVE_CUSTOM
+  REVOKE
+  AUTO_DEFAULT
+}
+
+// ─── Users ─────────────────────────────────────────────────────────────────────
+
+model User {
+  id              String     @id @default(cuid())
+  email           String     @unique
+  normalizedEmail String?    @unique @db.VarChar(255)
+  name            String
+  password        String?
+  phoneNumber     String?    @db.VarChar(32)
+  timezone        String     @default("America/Sao_Paulo")
+  role            SystemRole @default(USER)
+  emailVerifiedAt DateTime?
+  pendingEmail    String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  marketplaceAccounts         MarketplaceAccount[]
+  companies                   Company[]
+  notifications               Notification[]
+  ownedRoles                  Role[]                       @relation("OwnedRoles")
+  ownedMembers                Member[]                     @relation("OwnedMembers")
+  memberOf                    Member?                      @relation("MemberUser")
+  ownedInvites                MemberInvite[]               @relation("OwnedInvites")
+  authChallenges              AuthChallenge[]
+  authIdentities              AuthIdentity[]
+  authSessions                AuthSession[]
+  trustedDevices              TrustedDevice[]
+  supportTickets              SupportTicket[]
+  requestedSupportTickets     SupportTicket[]              @relation("SupportRequester")
+  financialCategories         FinancialCategory[]
+  financialEntries            FinancialEntry[]
+  financialRecurrences        FinancialRecurrence[]
+  financialStatementSnapshots FinancialStatementSnapshot[]
+  cookieConsentPreferences    CookieConsentPreference[]    @relation("CookieConsentPreferenceUser")
+  cookieConsentEvents         CookieConsentEvent[]         @relation("CookieConsentEventUser")
+  promotionMutationRequests   PromotionMutationRequest[]   @relation("PromotionMutationOwner")
+  requestedPromotionMutations PromotionMutationRequest[]   @relation("PromotionMutationRequester")
+  adsAccountGoals             AdsAccountGoal[]
+  adsCampaignGoals            AdsCampaignGoal[]
+  pwaInstallations            PwaInstallation[]
+  webPushSubscriptions        WebPushSubscription[]
+  salesDigestReports          SalesDigestReport[]
+  createdInAppAnnouncements   InAppAnnouncement[]          @relation("InAppAnnouncementCreator")
+  inAppAnnouncementRecipients InAppAnnouncementRecipient[]
+  inAppAnnouncementReceipts   InAppAnnouncementReceipt[]
+  subscription                UserSubscription?
+  orderQuotaEntries           OrderQuotaEntry[]
+  orderQuotaUsages            OrderQuotaUsage[]
+  mcpConnectionsOwned         McpConnection[]              @relation("McpConnectionOwner")
+  mcpConnections              McpConnection[]              @relation("McpConnectionUser")
+  manualBillingAccessGranted  BillingManualAccess[]        @relation("BillingManualAccessGrantedBy")
+  manualBillingAccessRevoked  BillingManualAccess[]        @relation("BillingManualAccessRevokedBy")
+
+  metaAttribution MetaAttribution?
+  metaConversionEvents MetaConversionEvent[]
+  metaConversionIdentities MetaConversionIdentity[]
+
+  preferences UserPreferences?
+}
+
+// Agrupamento operacional acima das contas conectadas.
+// Uma empresa pertence sempre ao owner; membros da equipe apenas herdam o acesso.
+model Company {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String   @db.VarChar(80)
+  normalizedName String   @db.VarChar(80)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  marketplaceAccounts MarketplaceAccount[]
+
+  @@unique([userId, normalizedName])
+  @@unique([id, userId])
+  @@index([userId])
+}
+
+/// Parametrizações por usuário (1:1). Centraliza preferências de produto; novas flags devem preferencialmente entrar aqui.
+model UserPreferences {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  salesDigestMorningEnabled           Boolean          @default(true)
+  salesDigestEveningEnabled           Boolean          @default(true)
+  salesDigestMorningLocalTime         String           @default("08:00") @db.VarChar(5)
+  salesDigestEveningLocalTime         String           @default("20:00") @db.VarChar(5)
+  salesDigestLastMorningSentFor       String?          @db.VarChar(10)
+  salesDigestLastEveningSentFor       String?          @db.VarChar(10)
+  salesDigestMorningEmailEnabled      Boolean          @default(true)
+  salesDigestMorningPushEnabled       Boolean          @default(true)
+  salesDigestEveningEmailEnabled      Boolean          @default(true)
+  salesDigestEveningPushEnabled       Boolean          @default(true)
+  salePushNotificationsEnabled        Boolean               @default(true)
+  saleNotificationValue               SaleNotificationValue @default(GROSS_AMOUNT)
+  notificationTone                    NotificationTone      @default(SERIOUS)
+  promotionInviteNotificationsEnabled Boolean          @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── Auth Security ─────────────────────────────────────────────────────────────
+
+// ─── Billing / Cakto ───
+
+model BillingConfiguration {
+  id                  String    @id @db.VarChar(32)
+  paidModeActivatedAt DateTime?
+  /// Ativação única e persistida dos termos v2 (Free, cotas de pedidos e DRE/Curva ABC no Pro). Nulo = termos v2 ainda não ativados.
+  plansV2ActivatedAt  DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model AffiliateCode {
+  id                 String   @id @default(cuid())
+  code               String   @unique @db.VarChar(64)
+  affiliateEmail     String   @db.VarChar(255)
+  caktoAffiliateCode String   @db.VarChar(128)
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  subscriptions UserSubscription[]
+
+  @@index([affiliateEmail])
+  @@index([active])
+}
+
+model UserSubscription {
+  id                        String               @id @default(cuid())
+  userId                    String               @unique
+  user                      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan                      BillingPlan
+  billingInterval           BillingInterval      @default(MONTHLY)
+  status                    SubscriptionStatus   @default(TRIALING)
+  trialStartedAt            DateTime             @default(now())
+  trialEndsAt               DateTime
+  accessEndsAt              DateTime?
+  affiliateCodeId           String?
+  affiliateCode             AffiliateCode?       @relation(fields: [affiliateCodeId], references: [id], onDelete: SetNull)
+  checkoutReference         String?              @unique @db.VarChar(128)
+  caktoSubscriptionId       String?              @unique @db.VarChar(128)
+  caktoCustomerEmail        String?              @db.VarChar(255)
+  caktoLastOrderId          String?              @db.VarChar(128)
+  paymentMethod             String?              @db.VarChar(64)
+  lastPaymentAt             DateTime?
+  canceledAt                DateTime?
+  pendingProviderOperation  String?              @db.VarChar(32)
+  pendingProviderPayload    Json?
+  providerSyncAttemptCount  Int                  @default(0)
+  providerSyncStartedAt     DateTime?
+  providerSyncNextAttemptAt DateTime?
+  providerSyncError         String?
+  /// Versão dos termos comerciais do contrato. Nulo = legado (sem Free nem cota de pedidos; Start mantém DRE e Curva ABC). "V2" = termos v2, gravado na criação da assinatura ou na primeira compra posterior à ativação.
+  pricingTermsVersion       String?              @db.VarChar(16)
+  /// Marca imutável do cadastro sem trial após a ativação dos termos v2. O acesso ao Free depende da ativação persistida e do acesso vigente.
+  freePlanEligible          Boolean?
+  /// Primeira conexão de marketplace do owner (MIN(MarketplaceAccount.createdAt)), gravada uma única vez só para o cadastro Free elegível. Pedidos criados antes dela não consomem a cota e a degustação do Free dura 15 dias a partir dela. Nulo = sem histórico gratuito nem degustação.
+  firstMarketplaceConnectedAt DateTime?
+  manualAccess              BillingManualAccess?
+  createdAt                 DateTime             @default(now())
+  updatedAt                 DateTime             @updatedAt
+
+  @@index([status, trialEndsAt])
+  @@index([status, accessEndsAt])
+  @@index([affiliateCodeId])
+  @@index([caktoCustomerEmail])
+  @@index([pendingProviderOperation, providerSyncNextAttemptAt])
+}
+
+model BillingManualAccess {
+  id               String           @id @default(cuid())
+  userId           String           @unique
+  subscription     UserSubscription @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  plan             BillingPlan
+  grantedAt        DateTime
+  endsAt           DateTime?
+  reason           String           @db.VarChar(500)
+  grantedByAdminId String?
+  grantedByAdmin   User?            @relation("BillingManualAccessGrantedBy", fields: [grantedByAdminId], references: [id], onDelete: SetNull)
+  revokedAt        DateTime?
+  revokedByAdminId String?
+  revokedByAdmin   User?            @relation("BillingManualAccessRevokedBy", fields: [revokedByAdminId], references: [id], onDelete: SetNull)
+  revokeReason     String?          @db.VarChar(500)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([revokedAt, endsAt])
+  @@index([grantedByAdminId])
+  @@index([revokedByAdminId])
+}
+
+model CaktoWebhookEvent {
+  id                      String    @id @default(cuid())
+  externalEventKey        String    @unique @db.VarChar(255)
+  eventType               String    @db.VarChar(64)
+  orderId                 String?   @db.VarChar(128)
+  subscriptionId          String?   @db.VarChar(128)
+  payload                 Json
+  processingStatus        String    @default("received") @db.VarChar(32)
+  processingAttemptCount  Int       @default(0)
+  processingStartedAt     DateTime?
+  nextProcessingAttemptAt DateTime  @default(now())
+  processingError         String?
+  processedAt             DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  @@index([eventType, createdAt])
+  @@index([processingStatus, createdAt])
+  @@index([processingStatus, nextProcessingAttemptAt])
+}
+
+model CaktoOrphanPayment {
+  id                   String                   @id @default(cuid())
+  orderId              String                   @unique @db.VarChar(128)
+  webhookEventKey      String                   @db.VarChar(255)
+  eventType            String                   @db.VarChar(64)
+  caktoSubscriptionId  String?                  @db.VarChar(128)
+  checkoutReference    String?                  @db.VarChar(128)
+  customerName         String?                  @db.VarChar(255)
+  customerEmail        String?                  @db.VarChar(255)
+  offerId              String?                  @db.VarChar(128)
+  amount               String?                  @db.VarChar(32)
+  paymentMethod        String?                  @db.VarChar(64)
+  paidAt               DateTime?
+  status               CaktoOrphanPaymentStatus @default(AWAITING_RECONCILIATION)
+  providerOrderStatus  String?                  @db.VarChar(64)
+  refundEligibleAt     DateTime
+  refundAttemptCount   Int                      @default(0)
+  lastRefundAttemptAt  DateTime?
+  recurrenceCanceledAt DateTime?
+  refundRequestedAt    DateTime?
+  refundedAt           DateTime?
+  resolvedAt           DateTime?
+  lastError            String?
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+
+  @@index([status, refundEligibleAt])
+  @@index([caktoSubscriptionId])
+  @@index([customerEmail])
+  @@index([createdAt])
+}
+
+model AuthChallenge {
+  id          String            @id @default(cuid())
+  userId      String?
+  user        User?             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectHash String?           @db.Char(64)
+  type        AuthChallengeType
+  targetEmail String?
+  codeHash    String
+  expiresAt   DateTime
+  attempts    Int               @default(0)
+  maxAttempts Int               @default(5)
+  usedAt      DateTime?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([userId, type])
+  @@index([subjectHash, type])
+  @@index([expiresAt])
+}
+
+model AuthIdentity {
+  id              String       @id @default(cuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider        AuthProvider
+  providerSubject String       @db.VarChar(255)
+  providerEmail   String?      @db.VarChar(255)
+  emailVerifiedAt DateTime?
+  isPrivateEmail  Boolean      @default(false)
+  lastUsedAt      DateTime     @default(now())
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+}
+
+model AuthSession {
+  id                 String             @id @default(cuid())
+  userId             String
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId           String             @db.VarChar(36)
+  rememberMe         Boolean            @default(false)
+  idleExpiresAt      DateTime
+  absoluteExpiresAt  DateTime
+  lastSeenAt         DateTime           @default(now())
+  revokedAt          DateTime?
+  userAgentHash      String?            @db.Char(64)
+  lastIpHash         String?            @db.Char(64)
+  browserBindingHash String             @db.Char(64)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  refreshTokens      AuthRefreshToken[]
+
+  @@index([userId, revokedAt])
+  @@index([absoluteExpiresAt])
+}
+
+model AuthRefreshToken {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   AuthSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  tokenHash String      @unique @db.Char(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime    @default(now())
+
+  @@index([sessionId, usedAt])
+  @@index([expiresAt])
+}
+
+model TrustedDevice {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash     String    @unique
+  userAgentHash String?
+  firstSeenAt   DateTime  @default(now())
+  lastSeenAt    DateTime  @default(now())
+  trustedAt     DateTime  @default(now())
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  lastIpHash    String?
+  lastCountry   String?
+  lastRegion    String?
+  lastCity      String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ─── Privacy Audit ─────────────────────────────────────────────────────────────
+
+model PrivacyRequest {
+  id               String               @id @default(cuid())
+  type             PrivacyRequestType
+  status           PrivacyRequestStatus @default(PROCESSING)
+  receiptCode      String               @unique
+  userIdHash       String?
+  emailHash        String?
+  requestIpHash    String?
+  userAgentHash    String?
+  confirmationHash String?
+  metadata         Json?
+  requestedAt      DateTime             @default(now())
+  completedAt      DateTime?
+  failedAt         DateTime?
+  failureReason    String?
+  retentionUntil   DateTime
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  @@index([status, requestedAt])
+  @@index([type, requestedAt])
+  @@index([retentionUntil])
+  @@index([userIdHash])
+  @@index([emailHash])
+}
+
+// ─── Cookie Consent ───────────────────────────────────────────────────────────
+
+model CookieConsentPreference {
+  id            String              @id @default(cuid())
+  subjectHash   String              @unique
+  userId        String?
+  user          User?               @relation("CookieConsentPreferenceUser", fields: [userId], references: [id], onDelete: SetNull)
+  necessary     Boolean             @default(true)
+  analytics     Boolean             @default(false)
+  marketing     Boolean             @default(false)
+  preferences   Boolean             @default(false)
+  policyVersion String
+  bannerVersion String
+  lastAction    CookieConsentAction
+  expiresAt     DateTime
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  metaAttributions MetaAttribution[]
+  metaConversionEvents MetaConversionEvent[]
+  events CookieConsentEvent[]
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model CookieConsentEvent {
+  id             String                   @id @default(cuid())
+  preferenceId   String?
+  preference     CookieConsentPreference? @relation(fields: [preferenceId], references: [id], onDelete: SetNull)
+  subjectHash    String
+  userId         String?
+  user           User?                    @relation("CookieConsentEventUser", fields: [userId], references: [id], onDelete: SetNull)
+  action         CookieConsentAction
+  necessary      Boolean                  @default(true)
+  analytics      Boolean                  @default(false)
+  marketing      Boolean                  @default(false)
+  preferences    Boolean                  @default(false)
+  policyVersion  String
+  bannerVersion  String
+  requestIpHash  String?
+  userAgentHash  String?
+  pagePath       String?
+  retentionUntil DateTime
+  createdAt      DateTime                 @default(now())
+
+  @@index([subjectHash, createdAt])
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([retentionUntil])
+}
+
+// ─── RBAC — Team Roles, Members, Invites ────────────────────────────────────
+
+model Role {
+  id          String   @id @default(cuid())
+  ownerId     String
+  owner       User     @relation("OwnedRoles", fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  permissions Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  members     Member[]
+
+  @@index([ownerId])
+}
+
+model Member {
+  id        String    @id @default(cuid())
+  ownerId   String
+  owner     User      @relation("OwnedMembers", fields: [ownerId], references: [id], onDelete: Cascade)
+  userId    String    @unique
+  user      User      @relation("MemberUser", fields: [userId], references: [id], onDelete: Cascade)
+  roleId    String
+  role      Role      @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  isActive  Boolean   @default(true)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([ownerId, userId])
+  @@index([userId])
+}
+
+model MemberInvite {
+  id        String   @id @default(cuid())
+  ownerId   String
+  owner     User     @relation("OwnedInvites", fields: [ownerId], references: [id], onDelete: Cascade)
+  email     String
+  roleId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([ownerId, email])
+  @@index([token])
+  @@index([ownerId])
+}
+
+// ─── Notifications ─────────────────────────────────────────────────────────────
+
+model Notification {
+  id           String           @id @default(cuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type         NotificationType
+  title        String
+  body         String
+  data         Json?
+  dedupeKey    String?
+  read         Boolean          @default(false)
+  /// Expand/backfill/contract: null representa o comportamento legado visível.
+  inAppVisible Boolean?
+  expiresAt    DateTime?
+  createdAt    DateTime         @default(now())
+
+  webPushDispatch WebPushDispatch?
+
+  @@unique([userId, type, dedupeKey])
+  @@index([userId, read])
+  @@index([userId, createdAt])
+  @@index([inAppVisible, expiresAt])
+}
+
+/// Uma instalação é uma observação do site em um navegador/dispositivo.
+/// `displayMode` informa o último modo observado; não prova que o atalho PWA
+/// continua instalado depois que o usuário fecha o aplicativo.
+model PwaInstallation {
+  id                 String            @id @default(cuid())
+  userId             String
+  user               User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  installationIdHash String            @unique @db.VarChar(64)
+  displayMode        PwaDisplayMode
+  platform           PwaPlatform
+  pushPermission     WebPushPermission
+  firstSeenAt        DateTime          @default(now())
+  lastSeenAt         DateTime          @default(now())
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  subscriptions WebPushSubscription[]
+
+  @@index([userId, lastSeenAt])
+  @@index([displayMode, lastSeenAt])
+}
+
+model WebPushSubscription {
+  id             String                    @id @default(cuid())
+  userId         String
+  user           User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  installationId String
+  installation   PwaInstallation           @relation(fields: [installationId], references: [id], onDelete: Cascade)
+  endpoint       String                    @db.Text
+  endpointHash   String                    @unique @db.VarChar(64)
+  p256dh         String                    @db.Text
+  auth           String                    @db.Text
+  vapidKeyId     String                    @db.VarChar(64)
+  status         WebPushSubscriptionStatus @default(ACTIVE)
+  expirationTime DateTime?
+  lastSeenAt     DateTime                  @default(now())
+  revokedAt      DateTime?
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+
+  deliveries WebPushDelivery[]
+
+  @@index([userId, status])
+  @@index([installationId, status])
+}
+
+/// Outbox transacional: nasce junto com a Notification e é recuperável caso
+/// Redis/BullMQ esteja temporariamente indisponível.
+model WebPushDispatch {
+  id                  String                @id @default(cuid())
+  notificationId      String                @unique
+  notification        Notification          @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  status              WebPushDispatchStatus @default(PENDING)
+  attemptCount        Int                   @default(0)
+  nextAttemptAt       DateTime              @default(now())
+  processingStartedAt DateTime?
+  completedAt         DateTime?
+  lastErrorCode       String?               @db.VarChar(64)
+  expiresAt           DateTime
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+
+  deliveries WebPushDelivery[]
+
+  @@index([status, nextAttemptAt])
+  @@index([expiresAt])
+}
+
+model WebPushDelivery {
+  id                       String                @id @default(cuid())
+  dispatchId               String
+  dispatch                 WebPushDispatch       @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
+  subscriptionId           String?
+  subscription             WebPushSubscription?  @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  subscriptionEndpointHash String                @db.VarChar(64)
+  status                   WebPushDeliveryStatus @default(PENDING)
+  attemptCount             Int                   @default(0)
+  providerStatusCode       Int?
+  lastErrorCode            String?               @db.VarChar(64)
+  sentAt                   DateTime?
+  createdAt                DateTime              @default(now())
+  updatedAt                DateTime              @updatedAt
+
+  @@unique([dispatchId, subscriptionEndpointHash])
+  @@index([dispatchId, status])
+  @@index([subscriptionId])
+}
+
+/// Snapshot imutável do resumo utilizado por e-mail, Web Push e modal.
+model SalesDigestReport {
+  id              String           @id @default(cuid())
+  userId          String
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slot            SalesDigestSlot
+  runKey          String           @db.VarChar(80)
+  scheduledDayKey String           @db.VarChar(10)
+  reportDayKey    String           @db.VarChar(10)
+  timezone        String           @db.VarChar(64)
+  tone            NotificationTone
+  payloadVersion  Int              @default(1)
+  payload         Json
+  generatedAt     DateTime         @default(now())
+  expiresAt       DateTime
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  deliveries SalesDigestDelivery[]
+
+  @@unique([userId, runKey])
+  @@index([userId, generatedAt])
+  @@index([expiresAt])
+}
+
+model SalesDigestDelivery {
+  id            String                      @id @default(cuid())
+  reportId      String
+  report        SalesDigestReport           @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  channel       NotificationDeliveryChannel
+  status        SalesDigestDeliveryStatus   @default(PENDING)
+  attemptCount  Int                         @default(0)
+  sentAt        DateTime?
+  lastErrorCode String?                     @db.VarChar(64)
+  createdAt     DateTime                    @default(now())
+  updatedAt     DateTime                    @updatedAt
+
+  @@unique([reportId, channel])
+  @@index([status, updatedAt])
+}
+
+/// Comunicado editorial mostrado dentro do produto no próximo acesso elegível.
+model InAppAnnouncement {
+  id                   String                    @id @default(cuid())
+  createdByAdminId     String?
+  createdByAdmin       User?                     @relation("InAppAnnouncementCreator", fields: [createdByAdminId], references: [id], onDelete: SetNull)
+  status               InAppAnnouncementStatus   @default(DRAFT)
+  audience             InAppAnnouncementAudience @default(ALL)
+  eyebrow              String?                   @db.VarChar(80)
+  title                String                    @db.VarChar(120)
+  bodyHtml             String                    @db.Text
+  imageUrl             String?                   @db.Text
+  primaryButtonLabel   String?                   @db.VarChar(48)
+  primaryButtonUrl     String?                   @db.Text
+  secondaryButtonLabel String?                   @db.VarChar(48)
+  secondaryButtonUrl   String?                   @db.Text
+  publishedAt          DateTime?
+  startsAt             DateTime?
+  endsAt               DateTime?
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+
+  recipients InAppAnnouncementRecipient[]
+  receipts   InAppAnnouncementReceipt[]
+
+  @@index([status, startsAt, endsAt])
+  @@index([publishedAt])
+}
+
+model InAppAnnouncementRecipient {
+  id             String            @id @default(cuid())
+  announcementId String
+  announcement   InAppAnnouncement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime          @default(now())
+
+  @@unique([announcementId, userId])
+  @@index([userId, announcementId])
+}
+
+model InAppAnnouncementReceipt {
+  id                       String            @id @default(cuid())
+  announcementId           String
+  announcement             InAppAnnouncement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  userId                   String
+  user                     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstDisplayedAt         DateTime?
+  dismissedAt              DateTime?
+  primaryButtonClickedAt   DateTime?
+  secondaryButtonClickedAt DateTime?
+  createdAt                DateTime          @default(now())
+  updatedAt                DateTime          @updatedAt
+
+  @@unique([announcementId, userId])
+  @@index([userId, firstDisplayedAt])
+}
+
+// ─── Marketplace Accounts ──────────────────────────────────────────────────────
+
+model MarketplaceAccount {
+  id                               String                                  @id @default(cuid())
+  mcpConnectionAccounts McpConnectionAccount[]
+  userId                           String
+  user                             User                                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId                        String
+  company                          Company                                 @relation(fields: [companyId, userId], references: [id, userId], onDelete: NoAction)
+  marketplace                      Marketplace
+  externalId                       String // era mlUserId — ID do seller no marketplace
+  accessToken                      String
+  refreshToken                     String
+  tokenExpiresAt                   DateTime
+  sellerName                       String? // apelido do seller no marketplace (ex: nickname do ML)
+  isRefreshing                     Boolean                                 @default(false)
+  isActive                         Boolean                                 @default(true) // permite desconectar sem perder histórico
+  billingSuspendedAt               DateTime? // suspensão automática por ausência de acesso pago
+  syncStatus                       String                                  @default("pending") // pending | syncing | completed | error | action_required
+  syncProgress                     Int                                     @default(0) // 0-100 — progresso do initial sync histórico
+  lastSyncAt                       DateTime? // última vez que o sync foi executado
+  advertiserId                     String? // ID do anunciante no Product Ads (null = sem Product Ads)
+  advertiserSiteId                 String? // site_id do anunciante (ex: "MLB") — evita hardcode por país
+  hasProductAds                    Boolean                                 @default(false) // seller tem Product Ads habilitado
+  tokenStatus                      String                                  @default("unknown") // "healthy" | "invalid" | "unknown"
+  actionRequiredReason             MarketplaceAccountActionRequiredReason?
+  actionRequiredAt                 DateTime?
+  actionRequiredPreviousSyncStatus String?
+  actionRequiredOccurrence         Int                                     @default(0)
+  taxRegime                        TaxRegime?
+  taxRatePercent                   Float?
+  taxConfigNotes                   String?
+  taxIrpjPercent                   Float?
+  taxCsllPercent                   Float?
+  taxPisPercent                    Float?
+  taxCofinsPercent                 Float?
+  taxIcmsPercent                   Float?
+  taxIssPercent                    Float?
+  taxConfiguredAt                  DateTime?
+
+  // ── Reputation ──────────────────────────────────────────────────────────────
+  reputationLevelId           String?
+  reputationPowerSeller       String?
+  reputationPositiveRate      Float?
+  reputationNegativeRate      Float?
+  reputationNeutralRate       Float?
+  reputationClaimsRate        Float?
+  reputationDelayedRate       Float?
+  reputationCancellationsRate Float?
+  reputationTotalSales        Int?
+  reputationCompletedSales    Int?
+  reputationSales60d          Int?
+  reputationLastSyncedAt      DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders                      Order[]
+  items                       Item[]
+  promotions                  Promotion[]
+  taxHistory                  MarketplaceAccountTaxHistory[]
+  onboardingState             MarketplaceOnboardingState?
+  syncEvents                  SyncEvent[]
+  workerJobExecutions         WorkerJobExecution[]
+  operationalSyncFailures     OperationalSyncFailure[]
+  webhookLogs                 MarketplaceWebhookLog[]
+  apiExchangeLogs             MarketplaceApiExchangeLog[]
+  postPurchaseClaims          MarketplacePostPurchaseClaim[]
+  marketplaceReturns          MarketplaceReturn[]
+  dailyRevenueSnapshots       DailyRevenueSnapshot[]
+  dailySalesByStateSnapshots  DailySalesByStateSnapshot[]
+  weeklyRevenueSnapshots      WeeklyRevenueSnapshot[]
+  monthlyRevenueSnapshots     MonthlyRevenueSnapshot[]
+  itemPerformanceSnapshots    ItemPerformanceSnapshot[]
+  itemVisitCollectionState     ItemVisitCollectionState?
+  itemSalesCostSnapshots      ItemSalesCostSnapshot[]
+  dailyAdSnapshots            DailyAdSnapshot[]
+  dailyAdCampaignSnapshots    DailyAdCampaignSnapshot[]
+  dailyAdItemSnapshots        DailyAdItemSnapshot[]
+  adsAccountGoal              AdsAccountGoal?
+  adsCampaignGoals            AdsCampaignGoal[]
+  revenueAwardAggregate       MarketplaceRevenueAwardAggregate?
+  financialEntries            FinancialEntry[]
+  financialRecurrences        FinancialRecurrence[]
+  financialStatementSnapshots FinancialStatementSnapshot[]
+  itemVariations              ItemVariation[]
+  promotionMutationRequests   PromotionMutationRequest[]
+  adsConnection               MarketplaceAdsConnection?
+  promotionOfferHistories     PromotionOfferHistory[]
+  orderPromotionAttributions  OrderPromotionAttribution[]
+  promotionPerformanceDaily   DailyPromotionPerformanceSnapshot[]
+  promotionProductPerformance DailyPromotionProductPerformanceSnapshot[]
+  shippingCostObservations    ShippingCostObservation[]
+  listingPackageSnapshots     ListingPackageSnapshot[]
+  shippingCostMonitorStates   ShippingCostMonitorState[]
+  shippingCostChangeEvents    ShippingCostChangeEvent[]
+  adsAuditRuns                AdsAuditRun[]
+
+  @@unique([userId, marketplace, externalId])
+  @@index([userId])
+  @@index([userId, companyId, marketplace, isActive])
+  @@index([billingSuspendedAt])
+  @@index([actionRequiredReason])
+  @@index([marketplace])
+}
+
+model MarketplaceAdsConnection {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String             @unique
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  externalShopId       String
+  accessToken          String
+  refreshToken         String
+  tokenExpiresAt       DateTime
+  isRefreshing         Boolean            @default(false)
+  refreshClaimedAt     DateTime?
+  isActive             Boolean            @default(true)
+  tokenStatus          String             @default("healthy")
+  permissionStatus     String             @default("pending")
+  coverage             Json?
+  lastSyncAt           DateTime?
+  lastErrorCode        String?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@index([isActive, tokenStatus])
+}
+
+model MarketplaceAccountTaxHistory {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  taxRegime            TaxRegime
+  taxRatePercent       Float
+  taxConfigNotes       String?
+  taxIrpjPercent       Float?
+  taxCsllPercent       Float?
+  taxPisPercent        Float?
+  taxCofinsPercent     Float?
+  taxIcmsPercent       Float?
+  taxIssPercent        Float?
+  effectiveFrom        DateTime
+  createdAt            DateTime           @default(now())
+
+  @@index([marketplaceAccountId, effectiveFrom])
+}
+
+model SyncEvent {
+  id                   String              @id @default(cuid())
+  marketplaceAccountId String?
+  marketplaceAccount   MarketplaceAccount? @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String?
+  marketplace          Marketplace?
+  source               String
+  queueName            String?
+  eventType            String
+  phase                String?
+  status               String
+  jobId                String?
+  attempt              Int?
+  message              String?
+  metadata             Json?
+  // Nullable durante o rollout expand/contract. Writers novos sempre preenchem;
+  // o backfill operacional cuida das linhas legadas antes do contrato NOT NULL.
+  expiresAt            DateTime?           @default(dbgenerated("(CURRENT_TIMESTAMP + INTERVAL '90 days')"))
+  createdAt            DateTime            @default(now())
+
+  @@index([marketplaceAccountId, createdAt])
+  @@index([userId, createdAt])
+  @@index([source, status, createdAt])
+  @@index([jobId, createdAt])
+  @@index([createdAt])
+  @@index([expiresAt])
+}
+
+model WorkerJobExecution {
+  id                   String              @id @default(cuid())
+  queueName            String
+  jobId                String
+  jobName              String
+  attempt              Int
+  status               String
+  marketplaceAccountId String?
+  marketplaceAccount   MarketplaceAccount? @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  marketplace          Marketplace?
+  source               String?
+  phase                String?
+  workerInstanceId     String?
+  serviceVersion       String?
+  traceId              String?
+  spanId               String?
+  errorType            String?
+  errorMessage         String?
+  errorStack           String?
+  metadata             Json?
+  startedAt            DateTime
+  finishedAt           DateTime?
+  durationMs           Int?
+  expiresAt            DateTime            @default(dbgenerated("(CURRENT_TIMESTAMP + INTERVAL '90 days')"))
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@unique([queueName, jobId, attempt])
+  @@index([queueName, status, startedAt])
+  @@index([jobId, startedAt])
+  @@index([marketplaceAccountId, startedAt])
+  @@index([status, startedAt])
+  @@index([startedAt])
+  @@index([expiresAt])
+}
+
+// Optional operational sampling. No query text, payload, host or credential.
+model OperationalSqlCapture {
+  id           String   @id @default(cuid())
+  capturedAt   DateTime
+  statsResetAt DateTime
+  sourceKey    String
+  dealloc      BigInt
+  truncated    Boolean
+  metrics      OperationalSqlMetric[]
+
+  @@index([capturedAt])
+}
+
+model OperationalSqlMetric {
+  captureId    String
+  queryId      String
+  calls        BigInt
+  totalExecMs  Float
+  sharedRead   BigInt
+  sharedHit    BigInt
+  capture      OperationalSqlCapture @relation(fields: [captureId], references: [id], onDelete: Cascade)
+
+  @@id([captureId, queryId])
+}
+
+model OperationalResourceSample {
+  id                String   @id @default(cuid())
+  sampledAt         DateTime
+  service           String
+  instanceId        String
+  startedAt         DateTime
+  serviceVersion    String?
+  cpuUserMicros     BigInt
+  cpuSystemMicros   BigInt
+  elapsedMicros     BigInt
+  rssBytes          BigInt
+  heapUsedBytes     BigInt
+  heapTotalBytes    BigInt
+
+  @@index([service, sampledAt])
+  @@index([sampledAt])
+}
+
+model WorkerHeartbeat {
+  instanceId      String    @id
+  serviceName     String
+  status          String
+  serviceVersion  String?
+  hostname        String
+  processId       Int
+  startedAt       DateTime
+  lastHeartbeatAt DateTime
+  stoppedAt       DateTime?
+  metadata        Json?
+  expiresAt       DateTime  @default(dbgenerated("(CURRENT_TIMESTAMP + INTERVAL '30 days')"))
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([serviceName, status, lastHeartbeatAt])
+  @@index([expiresAt])
+}
+
+model AuditEvent {
+  id              String   @id @default(cuid())
+  operationId     String
+  sequence        Int
+  actorType       String
+  actorUserId     String?
+  actorRole       String?
+  action          String
+  targetType      String
+  targetId        String?
+  outcome         String
+  reason          String?
+  requestId       String?
+  traceId         String?
+  source          String
+  requestedChange Json?
+  beforeState     Json?
+  afterState      Json?
+  metadata        Json?
+  integrityHash   String
+  integrityKeyId  String?
+  occurredAt      DateTime
+  expiresAt       DateTime @default(dbgenerated("(CURRENT_TIMESTAMP + INTERVAL '365 days')"))
+  createdAt       DateTime @default(now())
+
+  @@unique([operationId, sequence])
+  @@index([actorUserId, occurredAt])
+  @@index([action, occurredAt])
+  @@index([targetType, targetId, occurredAt])
+  @@index([outcome, occurredAt])
+  @@index([occurredAt])
+  @@index([expiresAt])
+}
+
+model OperationalSyncFailure {
+  id                   String              @id @default(cuid())
+  dedupeKey            String              @unique
+  marketplaceAccountId String?
+  marketplaceAccount   MarketplaceAccount? @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String?
+  marketplace          Marketplace?
+  source               String
+  queueName            String
+  phase                String?
+  resourceType         String
+  resourceId           String
+  classification       String
+  status               String
+  retryable            Boolean             @default(false)
+  isSystemic           Boolean             @default(false)
+  jobId                String?
+  attemptCount         Int                 @default(1)
+  firstSeenAt          DateTime            @default(now())
+  lastSeenAt           DateTime            @default(now())
+  lastErrorCode        String?
+  lastErrorMessage     String?
+  retryPayload         Json?
+  metadata             Json?
+  resolvedAt           DateTime?
+  resolvedByUserId     String?
+  resolutionNote       String?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@index([marketplaceAccountId, status, createdAt])
+  @@index([queueName, status, createdAt])
+  @@index([classification, status, createdAt])
+  @@index([status, createdAt])
+}
+
+model MarketplaceWebhookLog {
+  id                   String              @id @default(cuid())
+  marketplaceAccountId String?
+  marketplaceAccount   MarketplaceAccount? @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String?
+  marketplace          Marketplace?
+  providerDeliveryId   String?
+  topic                String?
+  resource             String?
+  externalUserId       String?
+  requestIp            String?
+  requestHeaders       Json?
+  requestBody          Json?
+  processingStatus     String
+  queueJobId           String?
+  processingError      String?
+  expiresAt            DateTime
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@index([marketplaceAccountId, createdAt])
+  @@index([marketplace, topic, createdAt])
+  @@index([externalUserId, createdAt])
+  @@index([processingStatus, createdAt])
+  @@index([expiresAt])
+}
+
+model MarketplaceApiExchangeLog {
+  id                   String              @id @default(cuid())
+  marketplaceAccountId String?
+  marketplaceAccount   MarketplaceAccount? @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  marketplace          Marketplace
+  requestName          String
+  method               String
+  url                  String
+  requestHeaders       Json?
+  requestQuery         Json?
+  requestBody          Json?
+  responseStatus       Int?
+  responseHeaders      Json?
+  responseBody         Json?
+  durationMs           Int?
+  errorCode            String?
+  errorMessage         String?
+  expiresAt            DateTime
+  createdAt            DateTime            @default(now())
+
+  @@index([marketplaceAccountId, createdAt])
+  @@index([requestName, createdAt])
+  @@index([responseStatus, createdAt])
+  @@index([expiresAt])
+}
+
+model MarketplacePostPurchaseClaim {
+  id                   String              @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount  @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  externalClaimId      String
+  resource             String?
+  status               String?
+  stage                String?
+  type                 String?
+  reasonId             String?
+  relatedEntities      Json?
+  raw                  Json?
+  dateCreated          DateTime?
+  lastUpdated          DateTime?
+  returnsSyncedVersion DateTime?
+  syncedAt             DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  returns              MarketplaceReturn[]
+
+  @@unique([marketplaceAccountId, externalClaimId])
+  @@index([userId, marketplaceAccountId])
+  @@index([externalClaimId])
+  @@index([marketplaceAccountId, lastUpdated])
+}
+
+model MarketplaceReturn {
+  id                   String                        @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount            @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  postPurchaseClaimId  String?
+  postPurchaseClaim    MarketplacePostPurchaseClaim? @relation(fields: [postPurchaseClaimId], references: [id], onDelete: SetNull)
+  userId               String
+  marketplace          Marketplace
+  externalClaimId      String
+  externalReturnId     String
+  orderExternalId      String
+  itemId               String?
+  variationId          String?
+  contextType          String?
+  resourceType         String?
+  resourceId           String?
+  subtype              String?
+  status               String?
+  statusMoney          String?
+  refundAt             String?
+  totalQuantity        Float?
+  returnQuantity       Float?
+  raw                  Json?
+  dateCreated          DateTime?
+  dateClosed           DateTime?
+  lastUpdated          DateTime?
+  syncedAt             DateTime                      @default(now())
+  updatedAt            DateTime                      @updatedAt
+
+  @@unique([marketplaceAccountId, externalReturnId, orderExternalId])
+  @@index([marketplaceAccountId, orderExternalId])
+  @@index([userId, dateCreated])
+  @@index([marketplaceAccountId, status, dateCreated])
+  @@index([externalClaimId])
+}
+
+model SchedulerExecution {
+  id               String    @id @default(cuid())
+  schedulerName    String
+  status           String
+  jobId            String?
+  attempt          Int?
+  jobsEnqueued     Int       @default(0)
+  message          String?
+  metadata         Json?
+  workerInstanceId String?
+  startedAt        DateTime
+  finishedAt       DateTime?
+  durationMs       Int?
+  // Nullable durante o rollout expand/contract das execucoes preexistentes.
+  expiresAt        DateTime? @default(dbgenerated("(CURRENT_TIMESTAMP + INTERVAL '180 days')"))
+  createdAt        DateTime  @default(now())
+
+  @@index([schedulerName, startedAt])
+  @@index([status, startedAt])
+  @@index([startedAt])
+  @@index([expiresAt])
+}
+
+model MarketplaceOnboardingState {
+  id                       String             @id @default(cuid())
+  marketplaceAccountId     String             @unique
+  marketplaceAccount       MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  marketplace              Marketplace
+  status                   String             @default("idle")
+  currentPhase             String             @default("orders")
+  ordersWindowIndex        Int                @default(0)
+  itemsStatusIndex         Int                @default(0)
+  itemsSearchOffset        Int                @default(0)
+  itemIdsBuffer            Json?
+  itemsMultigetIndex       Int                @default(0)
+  snapshotsCompleted       Boolean            @default(false)
+  adsHistoryBatchIndex     Int                @default(0)
+  adsHistoryCampaignOffset Int                @default(0)
+  lastErrorPhase           String?
+  lastErrorMessage         String?
+  rateLimitRetries         Int                @default(0)
+  anchorStartedAt          DateTime?
+  startedAt                DateTime?
+  lastCheckpointAt         DateTime?
+  completedAt              DateTime?
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+
+  @@index([status, currentPhase])
+  @@index([marketplace])
+}
+
+// ─── Orders ────────────────────────────────────────────────────────────────────
+
+/// Livro-razão operacional da cota mensal de pedidos (não é fonte analítica). Uma linha por pedido canônico
+/// (conta + ID externo); a competência é o mês civil de São Paulo de Order.dateCreated. Sem FK para conta ou pedido:
+/// desconectar conta ou apagar pedidos não devolve cota. O vínculo com o owner garante a limpeza na exclusão do titular (LGPD).
+model OrderQuotaEntry {
+  marketplaceAccountId String
+  externalId           String
+  ownerId              String
+  owner                User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  periodKey            String   @db.VarChar(7)
+  counted              Boolean
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@id([marketplaceAccountId, externalId])
+  @@index([ownerId, periodKey])
+}
+
+/// Contador derivado do livro-razão por owner e competência; reconciliável a qualquer momento por COUNT do ledger.
+model OrderQuotaUsage {
+  ownerId       String
+  owner         User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  periodKey     String   @db.VarChar(7)
+  countedOrders Int      @default(0)
+  updatedAt     DateTime @updatedAt
+
+  @@id([ownerId, periodKey])
+}
+
+/// Checkpoint durável do backfill do ledger por competência. Só uma competência COMPLETED prova que a medição está pronta.
+model OrderQuotaBackfill {
+  periodKey       String    @id @db.VarChar(7)
+  status          String    @db.VarChar(16)
+  cursorOwnerId   String?
+  ownersProcessed Int       @default(0)
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+  updatedAt       DateTime  @updatedAt
+}
+
+model Order {
+  id                        String             @id @default(cuid())
+  externalId                String // ID externo do marketplace
+  marketplaceAccountId      String
+  marketplaceAccount        MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                    String // denormalised for fast queries
+  marketplace               Marketplace
+  buyerId                   String?
+  buyerNickname             String?
+  status                    String // confirmed, payment_required, cancelled, etc.
+  totalAmount               Float
+  taxesAmount               Float              @default(0) // impostos reportados pelo marketplace
+  shippingCost              Float              @default(0) // custo liquido de frete suportado pelo vendedor; a fonte varia por marketplace
+  shippingCostSyncedAt      DateTime? // quando o custo real de frete foi consultado, inclusive custo zero legítimo
+  shippingId                String? // ID do envio (shipping.id da API ML) — usado para buscar custo real
+  destinationStateCode      String?            @db.VarChar(2) // UF do destino; sem endereço, cidade ou CEP
+  financialDetails          Json?
+  financialSyncedAt         DateTime?
+  marketplaceFeeAmount      Float              @default(0)
+  sellerDiscountAmount      Float              @default(0)
+  marketplaceDiscountAmount Float              @default(0)
+  escrowAmount              Float?
+  currencyId                String             @default("BRL")
+  orderItems                Json // array of {itemId, title, quantity, unitPrice, saleFee?, discountAmount?}
+  dateCreated               DateTime
+  dateClosed                DateTime? // data de confirmação do pagamento — usada para agrupar snapshots (igual ao painel ML)
+  dateLastUpdated           DateTime
+  syncedAt                  DateTime           @default(now())
+
+  @@unique([marketplaceAccountId, externalId])
+  @@index([userId, marketplace])
+  @@index([userId, dateCreated])
+  @@index([userId, dateClosed])
+  @@index([userId, status])
+  @@index([marketplaceAccountId])
+  @@index([marketplaceAccountId, shippingCostSyncedAt])
+  @@index([marketplaceAccountId, shippingId])
+}
+
+// ─── Catalog Items ─────────────────────────────────────────────────────────────
+
+model Item {
+  id                      String             @id @default(cuid())
+  externalId              String // ID externo do marketplace
+  marketplaceAccountId    String
+  marketplaceAccount      MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                  String
+  marketplace             Marketplace
+  title                   String
+  price                   Float
+  priceAutomationEnabled  Boolean?
+  priceAutomationSyncedAt DateTime?
+  currencyId              String             @default("BRL")
+  status                  String // active, paused, closed
+  thumbnail               String?
+  categoryId              String?
+  permalink               String?
+  availableQty            Int                @default(0)
+  soldQty                 Int                @default(0)
+  visits                  Int                @default(0)
+  healthScore             Float?
+  sku                     String? // SKU do vendedor (cadastrado manualmente)
+  cost                    Float? // Custo do produto em R$ (cadastrado manualmente)
+  syncedAt                DateTime           @default(now())
+  variations              ItemVariation[]
+
+  @@unique([marketplaceAccountId, externalId])
+  @@index([userId, marketplace])
+  @@index([userId, status])
+  @@index([marketplaceAccountId])
+}
+
+model ItemVariation {
+  id                    String             @id @default(cuid())
+  itemId                String
+  item                  Item               @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  marketplaceAccountId  String
+  marketplaceAccount    MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  externalItemId        String
+  externalVariationId   String
+  sku                   String?
+  sellerCustomField     String?
+  attributeCombinations Json
+  availableQty          Int                @default(0)
+  soldQty               Int                @default(0)
+  price                 Float?
+  cost                  Float?
+  pictureIds            Json?
+  inventoryId           String?
+  userProductId         String?
+  syncedAt              DateTime           @default(now())
+
+  @@unique([marketplaceAccountId, externalItemId, externalVariationId])
+  @@index([itemId])
+  @@index([marketplaceAccountId])
+  @@index([externalItemId])
+  @@index([sku])
+}
+
+// ─── Dashboard Snapshots ───────────────────────────────────────────────────────
+
+model DashboardSnapshot {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  data       Json
+  computedAt DateTime @default(now())
+}
+
+// ─── Analytics Snapshots ──────────────────────────────────────────────────────
+
+model DailyRevenueSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  date                 DateTime // startOf day
+  revenue              Float              @default(0)
+  orders               Int                @default(0)
+  totalUnits           Int                @default(0) // soma das quantidades de itens (≡ "Unidades Vendidas" do painel ML)
+  avgTicket            Float              @default(0)
+  cancelledOrders      Int                @default(0)
+  returnedOrders       Int                @default(0)
+  returnedRevenue      Float              @default(0)
+  visits               Int                @default(0)
+  adSpend              Float              @default(0) // custo de publicidade do dia
+  grossProfit          Float              @default(0) // revenue - fees - taxes - adSpend
+  profitMargin         Float              @default(0) // grossProfit / revenue * 100
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, date])
+  @@index([userId, date])
+  @@index([userId, marketplace, date])
+  @@index([marketplaceAccountId, date])
+}
+
+/// Fonte analítica canônica das vendas por UF. Começa a ser preenchida apenas
+/// para pedidos sincronizados após a criação da dimensão geográfica.
+model DailySalesByStateSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  date                 DateTime
+  stateCode            String             @db.VarChar(2)
+  revenue              Float              @default(0)
+  orders               Int                @default(0)
+  totalUnits           Int                @default(0)
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, date, stateCode])
+  @@index([userId, date])
+  @@index([userId, marketplace, date])
+  @@index([marketplaceAccountId, date])
+}
+
+model WeeklyRevenueSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  weekStart            DateTime // segunda-feira da semana
+  revenue              Float              @default(0)
+  orders               Int                @default(0)
+  totalUnits           Int                @default(0)
+  avgTicket            Float              @default(0)
+  cancelledOrders      Int                @default(0)
+  returnedOrders       Int                @default(0)
+  returnedRevenue      Float              @default(0)
+  visits               Int                @default(0)
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, weekStart])
+  @@index([userId, weekStart])
+  @@index([userId, marketplace, weekStart])
+  @@index([marketplaceAccountId, weekStart])
+}
+
+model MonthlyRevenueSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  monthStart           DateTime // dia 1 do mês
+  revenue              Float              @default(0)
+  orders               Int                @default(0)
+  totalUnits           Int                @default(0)
+  avgTicket            Float              @default(0)
+  cancelledOrders      Int                @default(0)
+  returnedOrders       Int                @default(0)
+  returnedRevenue      Float              @default(0)
+  visits               Int                @default(0)
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, monthStart])
+  @@index([userId, monthStart])
+  @@index([userId, marketplace, monthStart])
+  @@index([marketplaceAccountId, monthStart])
+}
+
+model MarketplaceRevenueAwardAggregate {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String             @unique
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  lifetimeRevenue      Float              @default(0)
+  currentTier          Int?
+  nextTier             Int?
+  progressRatio        Float              @default(0)
+  computedAt           DateTime           @default(now())
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@index([userId])
+  @@index([userId, marketplace])
+  @@index([marketplaceAccountId])
+}
+
+model ItemPerformanceSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  externalId           String
+  marketplace          Marketplace
+  date                 DateTime
+  revenue              Float              @default(0)
+  soldQty              Int                @default(0)
+  ordersCount          Int?
+  visits               Int                @default(0)
+  visitsMeasuredAt     DateTime?
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, externalId, date])
+  @@index([userId, marketplace, date])
+  @@index([marketplaceAccountId, date])
+}
+
+/// Ponto durável da coleta rotativa de visitas por anúncio. A data é chave civil
+/// do vendedor em UTC-midnight; anúncios anteriores à ativação não são buscados.
+model ItemVisitCollectionState {
+  marketplaceAccountId String             @id
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  coverageStartDate    DateTime
+  cursor               String?
+  updatedAt            DateTime           @updatedAt
+}
+
+/// Fonte analitica canonica das vendas por variacao. `variationKey` preserva
+/// explicitamente linhas legadas/sem variacao sem misturar custos do item pai.
+model ItemSalesCostSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  externalId           String
+  marketplace          Marketplace
+  variationKey         String             @db.VarChar(128)
+  date                 DateTime
+  revenue              Float              @default(0)
+  soldQty              Int                @default(0)
+  marketplaceFees      Float?
+  shippingCost         Float?
+  accountTax           Float?
+  /// ESTIMATIVA de CMV = soldQty x custo unitário cadastrado NO MOMENTO da apuração (cmvComputedAt). Não é custo histórico realizado. NULL = custo indisponível.
+  estimatedCmv         Float?
+  /// Método da estimativa (ex.: CURRENT_REGISTERED_UNIT_COST). NULL quando estimatedCmv é NULL.
+  cmvBasis             String?            @db.VarChar(40)
+  cmvComputedAt        DateTime?
+  /// revenue - fees - frete - estimatedCmv - imposto (fórmula canônica de contribuição, sem Ads). NULL se algum componente é NULL.
+  contributionProfit   Float?
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, externalId, variationKey, date])
+  @@index([userId, marketplace, date])
+  @@index([marketplaceAccountId, date])
+}
+
+// ─── Shipping Cost Monitoring ────────────────────────────────────────────────
+
+model ShippingCostObservation {
+  id                      String                             @id @default(cuid())
+  marketplaceAccountId    String
+  marketplaceAccount      MarketplaceAccount                 @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                  String
+  marketplace             Marketplace
+  monitorKey              String                             @db.VarChar(255)
+  shipmentExternalId      String                             @db.VarChar(128)
+  orderExternalId         String                             @db.VarChar(128)
+  externalItemId          String                             @db.VarChar(128)
+  variationKey            String                             @db.VarChar(128)
+  quantity                Int
+  shipmentStatus          String?                            @db.VarChar(64)
+  shipmentSubstatus       String?                            @db.VarChar(64)
+  logisticMode            String?                            @db.VarChar(64)
+  logisticType            String?                            @db.VarChar(64)
+  logisticDirection       String?                            @db.VarChar(32)
+  payerClass              ShippingCostPayerClass
+  sellerCostCents         Int?
+  receiverCostCents       Int?
+  grossCostCents          Int?
+  sellerDiscountSignature String?                            @db.VarChar(64)
+  contentHash             String                             @db.VarChar(64)
+  eligibility             ShippingCostObservationEligibility
+  ineligibilityReason     String?                            @db.VarChar(128)
+  source                  ShippingCostObservationSource
+  providerCreatedAt       DateTime?
+  providerLastUpdatedAt   DateTime?
+  saleAt                  DateTime
+  packageSnapshotId       String?
+  packageSnapshot         ListingPackageSnapshot?            @relation(fields: [packageSnapshotId], references: [id], onDelete: SetNull)
+  processedAt             DateTime?
+  createdAt               DateTime                           @default(now())
+  updatedAt               DateTime                           @updatedAt
+  evidence                ShippingCostChangeEvidence[]
+
+  @@unique([marketplaceAccountId, shipmentExternalId, orderExternalId, externalItemId, variationKey])
+  @@index([userId, saleAt])
+  @@index([marketplaceAccountId, saleAt])
+  @@index([marketplaceAccountId, externalItemId, variationKey, quantity, updatedAt], map: "ShippingCostObservation_probe_planning_idx")
+  @@index([monitorKey, saleAt])
+  @@index([eligibility, processedAt])
+}
+
+model ListingPackageSnapshot {
+  id                   String                    @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount        @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  externalItemId       String                    @db.VarChar(128)
+  variationKey         String                    @db.VarChar(128)
+  source               ShippingPackageSource
+  heightMm             Int?
+  widthMm              Int?
+  lengthMm             Int?
+  weightGrams          Int?
+  volumeCubicMm        BigInt?
+  contentHash          String                    @db.VarChar(64)
+  validFrom            DateTime
+  validTo              DateTime?
+  lastObservedAt       DateTime
+  captureReason        String                    @db.VarChar(64)
+  shipmentExternalId   String?                   @db.VarChar(128)
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+  observations         ShippingCostObservation[]
+  previousForEvents    ShippingCostChangeEvent[] @relation("ShippingCostPreviousPackage")
+  currentForEvents     ShippingCostChangeEvent[] @relation("ShippingCostCurrentPackage")
+
+  @@index([marketplaceAccountId, externalItemId, variationKey, source, validFrom])
+  @@index([userId, validFrom])
+  @@index([contentHash])
+}
+
+model ShippingCostMonitorState {
+  id                      String                    @id @default(cuid())
+  marketplaceAccountId    String
+  marketplaceAccount      MarketplaceAccount        @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                  String
+  marketplace             Marketplace
+  monitorKey              String                    @unique @db.VarChar(255)
+  externalItemId          String                    @db.VarChar(128)
+  variationKey            String                    @db.VarChar(128)
+  logisticMode            String                    @db.VarChar(64)
+  logisticType            String                    @db.VarChar(64)
+  quantity                Int
+  payerClass              ShippingCostPayerClass
+  baselineCents           Int?
+  baselineSampleSize      Int                       @default(0)
+  candidateCents          Int?
+  candidateCount          Int                       @default(0)
+  candidateStartedAt      DateTime?
+  activeChangeFingerprint String?                   @db.VarChar(64)
+  lastObservationId       String?
+  lastObservationAt       DateTime?
+  ruleVersion             Int                       @default(1)
+  createdAt               DateTime                  @default(now())
+  updatedAt               DateTime                  @updatedAt
+  events                  ShippingCostChangeEvent[]
+
+  @@unique([marketplaceAccountId, externalItemId, variationKey, logisticMode, logisticType, quantity, payerClass])
+  @@index([userId, marketplaceAccountId])
+}
+
+model ShippingCostChangeEvent {
+  id                          String                       @id @default(cuid())
+  monitorStateId              String
+  monitorState                ShippingCostMonitorState     @relation(fields: [monitorStateId], references: [id], onDelete: Cascade)
+  marketplaceAccountId        String
+  marketplaceAccount          MarketplaceAccount           @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                      String
+  marketplace                 Marketplace
+  externalItemId              String                       @db.VarChar(128)
+  variationKey                String                       @db.VarChar(128)
+  itemTitle                   String                       @db.VarChar(255)
+  itemSku                     String?                      @db.VarChar(128)
+  itemThumbnail               String?
+  itemPermalink               String?
+  logisticMode                String                       @db.VarChar(64)
+  logisticType                String                       @db.VarChar(64)
+  quantity                    Int
+  direction                   ShippingCostChangeDirection
+  systemStatus                ShippingCostSystemStatus     @default(SUSPECTED)
+  reviewStatus                ShippingCostReviewStatus     @default(PENDING)
+  previousCostCents           Int
+  currentCostCents            Int
+  differenceCents             Int
+  causeHint                   ShippingCostCauseHint        @default(UNKNOWN)
+  detectedAt                  DateTime
+  confirmedAt                 DateTime?
+  reviewedAt                  DateTime?
+  reviewedByUserId            String?
+  estimatedMonthlyUnits       Int?
+  estimatedMonthlyImpactCents Int?
+  estimateWindowFrom          DateTime?
+  estimateWindowTo            DateTime?
+  previousPackageSnapshotId   String?
+  previousPackageSnapshot     ListingPackageSnapshot?      @relation("ShippingCostPreviousPackage", fields: [previousPackageSnapshotId], references: [id], onDelete: SetNull)
+  currentPackageSnapshotId    String?
+  currentPackageSnapshot      ListingPackageSnapshot?      @relation("ShippingCostCurrentPackage", fields: [currentPackageSnapshotId], references: [id], onDelete: SetNull)
+  transitionFingerprint       String                       @unique @db.VarChar(64)
+  ruleVersion                 Int
+  createdAt                   DateTime                     @default(now())
+  updatedAt                   DateTime                     @updatedAt
+  evidence                    ShippingCostChangeEvidence[]
+
+  @@index([userId, detectedAt])
+  @@index([marketplaceAccountId, detectedAt])
+  @@index([systemStatus, reviewStatus, detectedAt])
+  @@index([externalItemId, detectedAt])
+}
+
+model ShippingCostChangeEvidence {
+  id            String                   @id @default(cuid())
+  eventId       String
+  event         ShippingCostChangeEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  observationId String
+  observation   ShippingCostObservation  @relation(fields: [observationId], references: [id], onDelete: Cascade)
+  role          ShippingCostEvidenceRole
+  createdAt     DateTime                 @default(now())
+
+  @@unique([eventId, observationId])
+  @@index([observationId])
+}
+
+// ─── Queue Configuration ──────────────────────────────────────────────────────
+
+model QueueConfig {
+  id            String   @id @default(cuid())
+  queueName     String   @unique
+  concurrency   Int
+  intervalValue Int?
+  intervalUnit  String?
+  updatedAt     DateTime @updatedAt
+}
+
+model SchedulerConfig {
+  id            String   @id @default(cuid())
+  schedulerName String   @unique
+  patterns      String[]
+  enabled       Boolean  @default(true)
+  updatedAt     DateTime @updatedAt
+}
+
+// ─── Ads Snapshots ────────────────────────────────────────────────────────────
+
+model DailyAdSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  date                 DateTime // startOf day — sempre D-1 ou anterior
+  adSpend              Float              @default(0) // cost real cobrado pelo ML
+  clicks               Int                @default(0)
+  prints               Int                @default(0)
+  ctr                  Float              @default(0)
+  cpc                  Float              @default(0)
+  acos                 Float              @default(0)
+  roas                 Float              @default(0)
+  cvr                  Float              @default(0)
+  directAmount         Float              @default(0) // receita direta atribuída aos ads
+  indirectAmount       Float              @default(0) // receita assistida atribuída aos ads
+  totalAmount          Float              @default(0) // receita total atribuída aos ads
+  organicUnitsAmount   Float              @default(0)
+  sov                  Float              @default(0)
+  attributionModel     String?
+  sourceMetricFamily   String?
+  metricAvailability   Json?
+  attributedOrders     Int?
+  attributedItemsSold  Int?
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, date])
+  @@index([userId, date])
+  @@index([userId, marketplace, date])
+  @@index([marketplaceAccountId, date])
+}
+
+model DailyAdCampaignSnapshot {
+  id                       String             @id @default(cuid())
+  marketplaceAccountId     String
+  marketplaceAccount       MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                   String
+  marketplace              Marketplace
+  campaignId               String
+  campaignName             String
+  status                   String // active | paused | archived
+  campaignType             String?
+  date                     DateTime // UTC-midnight key — ex: 2026-03-16T00:00:00.000Z
+  adSpend                  Float              @default(0)
+  clicks                   Int                @default(0)
+  prints                   Int                @default(0)
+  ctr                      Float              @default(0)
+  cpc                      Float              @default(0)
+  acos                     Float              @default(0)
+  acosTarget               Float?
+  roas                     Float              @default(0)
+  directAmount             Float              @default(0)
+  indirectAmount           Float              @default(0)
+  totalAmount              Float              @default(0)
+  unitsQuantity            Int                @default(0)
+  strategy                 String?
+  budget                   Float?
+  roasTarget               Float?
+  organicUnitsQuantity     Int                @default(0)
+  organicUnitsAmount       Float              @default(0)
+  organicItemsQuantity     Int                @default(0)
+  advertisingItemsQuantity Int                @default(0)
+  cvr                      Float              @default(0)
+  sov                      Float              @default(0)
+  attributionModel         String?
+  sourceMetricFamily       String?
+  metricAvailability       Json?
+  attributedOrders         Int?
+  attributedItemsSold      Int?
+  updatedAt                DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, campaignId, date])
+  @@index([userId, marketplace, date])
+  @@index([userId, campaignId, date])
+  @@index([marketplaceAccountId, date])
+}
+
+model AdsAccountGoal {
+  id                   String             @id @default(cuid())
+  userId               String
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  marketplaceAccountId String             @unique
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  acosTarget           Float?
+  roasTarget           Float?
+  tacosTarget          Float?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@index([userId])
+}
+
+model AdsCampaignGoal {
+  id                   String             @id @default(cuid())
+  userId               String
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  campaignId           String
+  campaignName         String?
+  acosTarget           Float?
+  roasTarget           Float?
+  tacosTarget          Float?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, campaignId])
+  @@index([userId, marketplaceAccountId])
+}
+
+// ─── Promotions ───────────────────────────────────────────────────────────────
+
+model Promotion {
+  id                   String             @id @default(cuid())
+  mlId                 String // ID da promoção no ML, ex: "AGK123456"
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String // denormalizado para queries rápidas
+  marketplace          Marketplace
+  type                 String // "DEAL" | "SELLER_CAMPAIGN" | etc.
+  status               String // "pending" | "started" | "finished" | "candidate"
+  name                 String
+  startDate            DateTime?
+  finishDate           DateTime?
+  deadlineDate         DateTime? // prazo para aceitar convite (candidate)
+  subType              String?
+  benefitType          String?
+  benefitMeliPercent   Float?
+  benefitSellerPercent Float?
+  syncedAt             DateTime           @default(now())
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  items                     PromotionItem[]
+  offerHistories            PromotionOfferHistory[]
+  orderAttributions         OrderPromotionAttribution[]
+  dailyPerformanceSnapshots DailyPromotionPerformanceSnapshot[]
+  dailyProductSnapshots     DailyPromotionProductPerformanceSnapshot[]
+
+  @@unique([mlId, marketplaceAccountId])
+  @@index([marketplaceAccountId])
+  @@index([userId, status])
+  @@index([userId, startDate])
+}
+
+model PromotionItem {
+  id                   String    @id @default(cuid())
+  promotionId          String
+  promotion            Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  marketplaceAccountId String
+  mlItemId             String // ex: "MLB123456" — chave de join com Item.externalId
+  offerId              String?
+  refId                String?
+  status               String
+  originalPrice        Float
+  dealPrice            Float
+  discountPercent      Float
+  fixedPercentage      Float?
+  fixedAmount          Float?
+  meliPercent          Float?
+  sellerPercent        Float?
+  minDiscountedPrice   Float?
+  maxDiscountedPrice   Float?
+  suggestedPrice       Float?
+  topDealPrice         Float?
+  stockMin             Int?
+  stockMax             Int?
+  remainingStock       Int?
+  syncedAt             DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@unique([promotionId, mlItemId])
+  @@index([promotionId])
+  @@index([marketplaceAccountId, mlItemId])
+}
+
+model PromotionOfferHistory {
+  id                   String             @id @default(cuid())
+  historyKey           String             @unique
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  promotionInternalId  String?
+  promotion            Promotion?         @relation(fields: [promotionInternalId], references: [id], onDelete: SetNull)
+  promotionMlId        String
+  promotionType        String
+  mlItemId             String
+  variationId          String?
+  offerId              String?
+  refId                String?
+  status               String
+  statusItem           String?
+  originalPrice        Float?
+  dealPrice            Float?
+  discountPercent      Float?
+  fixedPercentage      Float?
+  fixedAmount          Float?
+  meliPercent          Float?
+  sellerPercent        Float?
+  startsAt             DateTime?
+  finishesAt           DateTime?
+  firstSeenAt          DateTime           @default(now())
+  lastSeenAt           DateTime           @default(now())
+  fetchedAt            DateTime           @default(now())
+  source               String
+  rawPayload           Json?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@index([marketplaceAccountId, mlItemId, startsAt, finishesAt])
+  @@index([marketplaceAccountId, offerId])
+  @@index([marketplaceAccountId, promotionMlId])
+  @@index([promotionInternalId])
+}
+
+model OrderPromotionAttribution {
+  id                         String             @id @default(cuid())
+  marketplaceAccountId       String
+  marketplaceAccount         MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                     String
+  marketplace                Marketplace
+  orderExternalId            String
+  orderLineKey               String
+  mlItemId                   String
+  title                      String?
+  variationId                String?
+  sellerSku                  String?
+  soldAt                     DateTime
+  quantity                   Int
+  unitPrice                  Float
+  fullUnitPrice              Float?
+  saleFee                    Float              @default(0)
+  shippingCostAllocated      Float              @default(0)
+  costAmount                 Float              @default(0)
+  taxAmount                  Float              @default(0)
+  discountTotal              Float              @default(0)
+  discountSeller             Float              @default(0)
+  discountMeli               Float              @default(0)
+  promotionInternalId        String?
+  promotion                  Promotion?         @relation(fields: [promotionInternalId], references: [id], onDelete: SetNull)
+  promotionMlId              String?
+  promotionType              String?
+  offerId                    String?
+  fundingMode                String?
+  attributionStatus          String
+  attributionMethod          String
+  candidateCount             Int                @default(0)
+  candidateOfferIds          Json?
+  ignoredFromCampaignMetrics Boolean            @default(true)
+  reason                     String?
+  rawOrderItemPayload        Json?
+  rawDiscountPayload         Json?
+  attributedAt               DateTime           @default(now())
+  createdAt                  DateTime           @default(now())
+  updatedAt                  DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, orderExternalId, orderLineKey])
+  @@index([marketplaceAccountId, soldAt])
+  @@index([marketplaceAccountId, promotionMlId, soldAt])
+  @@index([marketplaceAccountId, attributionStatus, soldAt])
+  @@index([promotionInternalId])
+  @@index([mlItemId])
+}
+
+model DailyPromotionPerformanceSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  date                 DateTime
+  promotionInternalId  String?
+  promotion            Promotion?         @relation(fields: [promotionInternalId], references: [id], onDelete: SetNull)
+  promotionMlId        String
+  promotionType        String?
+  ordersCount          Int                @default(0)
+  itemsCount           Int                @default(0)
+  unitsCount           Int                @default(0)
+  revenue              Float              @default(0)
+  discountTotal        Float              @default(0)
+  discountSeller       Float              @default(0)
+  discountMeli         Float              @default(0)
+  fees                 Float              @default(0)
+  shippingCost         Float              @default(0)
+  taxes                Float              @default(0)
+  cost                 Float              @default(0)
+  grossProfit          Float              @default(0)
+  profitMargin         Float              @default(0)
+  ambiguousOrdersCount Int                @default(0)
+  ambiguousRevenue     Float              @default(0)
+  unattributedCount    Int                @default(0)
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, promotionMlId, date])
+  @@index([userId, marketplace, date])
+  @@index([marketplaceAccountId, date])
+  @@index([promotionInternalId])
+}
+
+model DailyPromotionProductPerformanceSnapshot {
+  id                   String             @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  marketplace          Marketplace
+  date                 DateTime
+  promotionInternalId  String?
+  promotion            Promotion?         @relation(fields: [promotionInternalId], references: [id], onDelete: SetNull)
+  promotionMlId        String
+  promotionType        String?
+  mlItemId             String
+  title                String?
+  sellerSku            String?
+  itemsCount           Int                @default(0)
+  unitsCount           Int                @default(0)
+  revenue              Float              @default(0)
+  discountTotal        Float              @default(0)
+  discountSeller       Float              @default(0)
+  discountMeli         Float              @default(0)
+  fees                 Float              @default(0)
+  shippingCost         Float              @default(0)
+  taxes                Float              @default(0)
+  cost                 Float              @default(0)
+  grossProfit          Float              @default(0)
+  profitMargin         Float              @default(0)
+  updatedAt            DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, promotionMlId, mlItemId, date], map: "DailyPromoProductPerf_account_promo_item_date_key")
+  @@index([marketplaceAccountId, promotionMlId, date], map: "DailyPromoProductPerf_account_promo_date_idx")
+  @@index([marketplaceAccountId, mlItemId, date], map: "DailyPromoProductPerf_account_item_date_idx")
+  @@index([promotionInternalId], map: "DailyPromoProductPerf_promotion_idx")
+}
+
+model PromotionMutationRequest {
+  id                   String                     @id @default(cuid())
+  ownerId              String
+  owner                User                       @relation("PromotionMutationOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  requestedByUserId    String?
+  requestedByUser      User?                      @relation("PromotionMutationRequester", fields: [requestedByUserId], references: [id], onDelete: SetNull)
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount         @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  marketplace          Marketplace
+  operation            PromotionMutationOperation
+  status               PromotionMutationStatus    @default(QUEUED)
+  sourcePromotionId    String?
+  campaignMlId         String?
+  campaignType         String?
+  campaignName         String
+  startDate            String                     @db.VarChar(32)
+  finishDate           String                     @db.VarChar(32)
+  composerConfig       Json?
+  totalItems           Int                        @default(0)
+  processedItems       Int                        @default(0)
+  successItems         Int                        @default(0)
+  failedItems          Int                        @default(0)
+  error                String?
+  jobId                String?                    @unique
+  startedAt            DateTime?
+  finishedAt           DateTime?
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+
+  items PromotionMutationItem[]
+
+  @@index([ownerId, status, createdAt])
+  @@index([requestedByUserId, createdAt])
+  @@index([marketplaceAccountId, status, createdAt])
+  @@index([operation, status, createdAt])
+}
+
+model PromotionMutationItem {
+  id                         String                              @id @default(cuid())
+  requestId                  String
+  request                    PromotionMutationRequest            @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  mlItemId                   String
+  dealPrice                  Float?
+  topDealPrice               Float?
+  offerId                    String?
+  stock                      Int?
+  listingPriceBefore         Float?
+  listingPriceRequested      Float?
+  listingPriceAppliedAt      DateTime?
+  listingPriceRollbackStatus PromotionListingPriceRollbackStatus @default(NOT_NEEDED)
+  listingPriceRolledBackAt   DateTime?
+  listingPriceRollbackError  String?
+  status                     PromotionMutationItemStatus         @default(PENDING)
+  attempts                   Int                                 @default(0)
+  error                      String?
+  appliedAt                  DateTime?
+  createdAt                  DateTime                            @default(now())
+  updatedAt                  DateTime                            @updatedAt
+
+  @@unique([requestId, mlItemId])
+  @@index([requestId, status])
+  @@index([mlItemId])
+}
+
+// ─── Waitlist ─────────────────────────────────────────────────────────────────
+
+model WaitlistEntry {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+// ─── Support ──────────────────────────────────────────────────────────────────
+
+model SupportTicket {
+  id                    String              @id @default(cuid())
+  userId                String
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requesterUserId       String?
+  requesterUser         User?               @relation("SupportRequester", fields: [requesterUserId], references: [id], onDelete: SetNull)
+  status                SupportTicketStatus @default(OPEN)
+  reason                SupportTicketReason
+  subject               String?
+  description           String
+  assignedAdminId       String?
+  userMessagesRemaining Int                 @default(0)
+  userChatLocked        Boolean             @default(true)
+  lastReadByUserAt      DateTime?
+  lastReadByAdminAt     DateTime?
+  lastUserMessageAt     DateTime?
+  lastAdminMessageAt    DateTime?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  closedAt              DateTime?
+
+  messages    SupportMessage[]
+  attachments SupportAttachment[]
+  history     SupportStatusHistory[]
+
+  @@index([userId])
+  @@index([requesterUserId])
+  @@index([status])
+  @@index([assignedAdminId])
+}
+
+model SupportMessage {
+  id            String            @id @default(cuid())
+  ticketId      String
+  ticket        SupportTicket     @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorType    SupportAuthorType
+  authorUserId  String?
+  authorAdminId String?
+  body          String
+  visibleToUser Boolean           @default(true)
+  createdAt     DateTime          @default(now())
+
+  attachments SupportAttachment[]
+
+  @@index([ticketId])
+}
+
+model SupportAttachment {
+  id             String            @id @default(cuid())
+  ticketId       String
+  ticket         SupportTicket     @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  messageId      String?
+  message        SupportMessage?   @relation(fields: [messageId], references: [id])
+  uploadedByType SupportAuthorType
+  storageKey     String
+  fileName       String
+  contentType    String
+  sizeBytes      Int
+  createdAt      DateTime          @default(now())
+
+  @@index([ticketId])
+}
+
+model SupportStatusHistory {
+  id               String              @id @default(cuid())
+  ticketId         String
+  ticket           SupportTicket       @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  fromStatus       SupportTicketStatus
+  toStatus         SupportTicketStatus
+  changedByAdminId String?
+  createdAt        DateTime            @default(now())
+
+  @@index([ticketId])
+}
+
+model DailyAdItemSnapshot {
+  id                       String             @id @default(cuid())
+  marketplaceAccountId     String
+  marketplaceAccount       MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  userId                   String
+  marketplace              Marketplace
+  itemId                   String
+  campaignId               String
+  campaignType             String?
+  date                     DateTime // UTC-midnight key
+  adSpend                  Float              @default(0)
+  clicks                   Int                @default(0)
+  prints                   Int                @default(0)
+  ctr                      Float              @default(0)
+  cpc                      Float              @default(0)
+  acos                     Float              @default(0)
+  roas                     Float              @default(0)
+  directAmount             Float              @default(0)
+  indirectAmount           Float              @default(0)
+  totalAmount              Float              @default(0)
+  unitsQuantity            Int                @default(0)
+  organicUnitsQuantity     Int                @default(0)
+  organicUnitsAmount       Float              @default(0)
+  organicItemsQuantity     Int                @default(0)
+  advertisingItemsQuantity Int                @default(0)
+  attributionModel         String?
+  sourceMetricFamily       String?
+  metricAvailability       Json?
+  attributedOrders         Int?
+  attributedItemsSold      Int?
+  updatedAt                DateTime           @updatedAt
+
+  @@unique([marketplaceAccountId, itemId, campaignId, date])
+  @@index([userId, marketplace, date])
+  @@index([userId, campaignId, date])
+  @@index([marketplaceAccountId, date])
+}
+
+model AdsAuditRun {
+  id                   String                  @id @default(cuid())
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount      @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  kind                 AdsAuditRunKind
+  dateFrom             DateTime
+  dateTo               DateTime
+  status               AdsAuditRunStatus       @default(PENDING)
+  nextOffset           Int                     @default(0)
+  checkCount           Int                     @default(0)
+  expectedChecksum     String?
+  actualChecksum       String?
+  manualFailureId      String?
+  leaseOwner           String?
+  leaseExpiresAt       DateTime?
+  startedAt            DateTime                @default(now())
+  completedAt          DateTime?
+  createdAt            DateTime                @default(now())
+  updatedAt            DateTime                @updatedAt
+  campaignRows         AdsAuditCampaignStage[]
+  itemRows             AdsAuditItemStage[]
+  accountRows          AdsAuditAccountStage[]
+
+  @@index([marketplaceAccountId, kind, dateFrom, dateTo, status], map: "ads_audit_run_scope_idx")
+  @@index([status, updatedAt], map: "ads_audit_run_status_updated_idx")
+  @@index([leaseExpiresAt], map: "ads_audit_run_lease_idx")
+  @@index([manualFailureId], map: "ads_audit_run_manual_failure_idx")
+}
+
+model AdsAuditAccountStage {
+  id                   String      @id @default(cuid())
+  runId                String
+  run                  AdsAuditRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  marketplaceAccountId String
+  userId               String
+  marketplace          Marketplace
+  date                 DateTime
+  adSpend              Float
+  clicks               Int
+  prints               Int
+  ctr                  Float
+  cpc                  Float
+  acos                 Float
+  roas                 Float
+  cvr                  Float
+  directAmount         Float
+  indirectAmount       Float
+  totalAmount          Float
+  organicUnitsAmount   Float
+  sov                  Float
+  attributionModel     String?
+  sourceMetricFamily   String?
+  metricAvailability   Json?
+  attributedOrders     Int?
+  attributedItemsSold  Int?
+  createdAt            DateTime    @default(now())
+
+  @@unique([runId, date], map: "ads_audit_account_stage_key")
+  @@index([runId], map: "ads_audit_account_stage_run_idx")
+}
+
+model AdsAuditCampaignStage {
+  id                       String      @id @default(cuid())
+  runId                    String
+  run                      AdsAuditRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  marketplaceAccountId     String
+  userId                   String
+  marketplace              Marketplace
+  campaignId               String
+  campaignName             String
+  status                   String
+  campaignType             String?
+  date                     DateTime
+  adSpend                  Float
+  clicks                   Int
+  prints                   Int
+  ctr                      Float
+  cpc                      Float
+  acos                     Float
+  acosTarget               Float?
+  roas                     Float
+  directAmount             Float
+  indirectAmount           Float
+  totalAmount              Float
+  unitsQuantity            Int
+  strategy                 String?
+  budget                   Float?
+  roasTarget               Float?
+  organicUnitsQuantity     Int
+  organicUnitsAmount       Float
+  organicItemsQuantity     Int
+  advertisingItemsQuantity Int
+  cvr                      Float
+  sov                      Float
+  attributionModel         String?
+  sourceMetricFamily       String?
+  metricAvailability       Json?
+  attributedOrders         Int?
+  attributedItemsSold      Int?
+  createdAt                DateTime    @default(now())
+
+  @@unique([runId, campaignId, date], map: "ads_audit_campaign_stage_key")
+  @@index([runId], map: "ads_audit_campaign_stage_run_idx")
+}
+
+model AdsAuditItemStage {
+  id                       String      @id @default(cuid())
+  runId                    String
+  run                      AdsAuditRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  marketplaceAccountId     String
+  userId                   String
+  marketplace              Marketplace
+  itemId                   String
+  campaignId               String
+  campaignType             String?
+  date                     DateTime
+  adSpend                  Float
+  clicks                   Int
+  prints                   Int
+  ctr                      Float
+  cpc                      Float
+  acos                     Float
+  roas                     Float
+  directAmount             Float
+  indirectAmount           Float
+  totalAmount              Float
+  unitsQuantity            Int
+  organicUnitsQuantity     Int
+  organicUnitsAmount       Float
+  organicItemsQuantity     Int
+  advertisingItemsQuantity Int
+  attributionModel         String?
+  sourceMetricFamily       String?
+  metricAvailability       Json?
+  attributedOrders         Int?
+  attributedItemsSold      Int?
+  createdAt                DateTime    @default(now())
+
+  @@unique([runId, itemId, campaignId, date], map: "ads_audit_item_stage_key")
+  @@index([runId], map: "ads_audit_item_stage_run_idx")
+}
+
+// ─── Financial ────────────────────────────────────────────────────────────────
+
+model FinancialCategory {
+  id        String                @id @default(cuid())
+  userId    String?
+  user      User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  type      FinancialCategoryType
+  dreGroup  FinancialDreGroup
+  isSystem  Boolean               @default(false)
+  active    Boolean               @default(true)
+  sortOrder Int                   @default(0)
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @updatedAt
+
+  entries     FinancialEntry[]
+  recurrences FinancialRecurrence[]
+
+  @@unique([userId, name])
+  @@index([userId, active])
+  @@index([type, active])
+}
+
+model FinancialEntry {
+  id                   String               @id @default(cuid())
+  userId               String
+  user                 User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  marketplaceAccountId String?
+  marketplaceAccount   MarketplaceAccount?  @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  categoryId           String
+  category             FinancialCategory    @relation(fields: [categoryId], references: [id])
+  type                 FinancialEntryType
+  origin               FinancialEntryOrigin @default(MANUAL)
+  competenceDate       DateTime
+  cashDate             DateTime?
+  dueDate              DateTime?
+  amount               Float
+  status               FinancialEntryStatus @default(PENDING)
+  description          String?
+  notes                String?
+  dedupeKey            String?
+  recurrenceId         String?
+  recurrence           FinancialRecurrence? @relation(fields: [recurrenceId], references: [id])
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  @@unique([dedupeKey])
+  @@unique([recurrenceId, competenceDate])
+  @@index([userId, competenceDate])
+  @@index([userId, type, competenceDate])
+  @@index([userId, status, competenceDate])
+  @@index([marketplaceAccountId, competenceDate])
+  @@index([categoryId])
+  @@index([recurrenceId])
+}
+
+model FinancialRecurrence {
+  id                   String                       @id @default(cuid())
+  userId               String
+  user                 User                         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  marketplaceAccountId String?
+  marketplaceAccount   MarketplaceAccount?          @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  categoryId           String
+  category             FinancialCategory            @relation(fields: [categoryId], references: [id])
+  type                 FinancialEntryType
+  amount               Float
+  description          String
+  frequency            FinancialRecurrenceFrequency @default(MONTHLY)
+  dayOfMonth           Int
+  startDate            DateTime
+  endDate              DateTime?
+  nextRunAt            DateTime
+  active               Boolean                      @default(true)
+  createdAt            DateTime                     @default(now())
+  updatedAt            DateTime                     @updatedAt
+
+  entries FinancialEntry[]
+
+  @@index([userId, active])
+  @@index([userId, nextRunAt])
+  @@index([marketplaceAccountId])
+  @@index([categoryId])
+}
+
+model FinancialStatementSnapshot {
+  id                        String                        @id @default(cuid())
+  userId                    String
+  user                      User                          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  marketplaceAccountId      String?
+  marketplaceAccount        MarketplaceAccount?           @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+  periodStart               DateTime
+  periodEnd                 DateTime
+  monthKey                  DateTime
+  granularity               FinancialStatementGranularity @default(MONTH)
+  sourceVersion             String                        @default("dre:v1")
+  status                    FinancialStatementStatus      @default(PARTIAL)
+  computedAt                DateTime                      @default(now())
+  grossRevenue              Float                         @default(0)
+  salesDeductions           Float                         @default(0)
+  netRevenue                Float                         @default(0)
+  marketplaceFees           Float                         @default(0)
+  shippingCosts             Float                         @default(0)
+  adsSpend                  Float                         @default(0)
+  cogs                      Float                         @default(0)
+  taxes                     Float                         @default(0)
+  grossProfit               Float                         @default(0)
+  operationalExpenses       Float                         @default(0)
+  financialExpenses         Float                         @default(0)
+  otherIncome               Float                         @default(0)
+  otherExpenses             Float                         @default(0)
+  manualIncome              Float                         @default(0)
+  manualExpenses            Float                         @default(0)
+  importedAdjustments       Float                         @default(0)
+  netProfit                 Float                         @default(0)
+  contributionMarginPercent Float                         @default(0)
+  netMarginPercent          Float                         @default(0)
+  statementJson             Json
+  createdAt                 DateTime                      @default(now())
+  updatedAt                 DateTime                      @updatedAt
+
+  @@unique([userId, marketplaceAccountId, monthKey, granularity, sourceVersion], map: "financial_statement_snapshot_scope_key")
+  @@index([userId, monthKey], map: "financial_statement_snapshot_user_month_idx")
+  @@index([userId, marketplaceAccountId, monthKey], map: "financial_statement_snapshot_account_month_idx")
+  @@index([status], map: "financial_statement_snapshot_status_idx")
+}
+
+model MetaAttribution {
+  userId              String @id
+  user                User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consentPreferenceId String
+  consent             CookieConsentPreference @relation(fields: [consentPreferenceId], references: [id], onDelete: Cascade)
+  fbp                 String? @db.VarChar(512)
+  fbc                 String? @db.VarChar(512)
+  createdAt           DateTime @default(now())
+  @@index([consentPreferenceId])
+}
+
+model MetaConversionIdentity {
+  id     String @id @db.VarChar(255)
+  userId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model MetaConversionEvent {
+  id                  String @id @db.VarChar(255)
+  userId              String
+  user                User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consentPreferenceId String
+  consent             CookieConsentPreference @relation(fields: [consentPreferenceId], references: [id], onDelete: Cascade)
+  eventName           String @db.VarChar(64)
+  payload             Json
+  occurredAt          DateTime
+  recoverOrderId      String? @db.VarChar(128)
+  status              String @default("pending") @db.VarChar(32)
+  attempts            Int @default(0)
+  nextAttemptAt       DateTime @default(now())
+  lockedAt            DateTime?
+  lockOwner           String? @db.VarChar(36)
+  errorCode           String? @db.VarChar(64)
+  browserDeliveredAt  DateTime?
+  createdAt           DateTime @default(now())
+  @@index([status, nextAttemptAt])
+  @@index([userId, browserDeliveredAt, occurredAt])
+  @@index([consentPreferenceId])
+  @@index([createdAt])
+}
+
+// Conexões do MCP de consulta (cliente de IA do usuário). Credencial opaca: só o hash é persistido.
+// ownerId = tenant (dono do plano e das contas); userId = identidade que a conexão representa (owner ou membro).
+model McpConnection {
+  id              String   @id @default(cuid())
+  publicId        String   @unique @db.VarChar(16)
+  ownerId         String
+  owner           User     @relation("McpConnectionOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User     @relation("McpConnectionUser", fields: [userId], references: [id], onDelete: Cascade)
+  name            String   @db.VarChar(80)
+  tokenHash       String   @unique @db.VarChar(64)
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  revokedByUserId String?
+  lastUsedAt      DateTime?
+  createdAt       DateTime @default(now())
+
+  accounts    McpConnectionAccount[]
+  auditEvents McpAuditEvent[]
+
+  @@index([ownerId, revokedAt, expiresAt])
+  @@index([userId])
+}
+
+// Snapshot das contas autorizadas na criação; contas futuras NÃO são adicionadas automaticamente.
+model McpConnectionAccount {
+  connectionId         String
+  connection           McpConnection      @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  marketplaceAccountId String
+  marketplaceAccount   MarketplaceAccount @relation(fields: [marketplaceAccountId], references: [id], onDelete: Cascade)
+
+  @@id([connectionId, marketplaceAccountId])
+  @@index([marketplaceAccountId])
+}
+
+// Auditoria técnica: IDs, ferramenta, resultado, duração e volume. Nunca payload, prompt, token ou PII.
+model McpAuditEvent {
+  id           String        @id @default(cuid())
+  connectionId String
+  connection   McpConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  ownerId      String
+  userId       String
+  tool         String        @db.VarChar(40)
+  outcome      String        @db.VarChar(24)
+  errorCode    String?       @db.VarChar(32)
+  durationMs   Int
+  resultCount  Int?
+  createdAt    DateTime      @default(now())
+  expiresAt    DateTime
+
+  @@index([expiresAt])
+  @@index([connectionId, createdAt])
+}

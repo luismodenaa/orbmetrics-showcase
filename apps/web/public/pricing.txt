@@ -1,0 +1,67 @@
+# Pricing — OrbMetrics
+
+Registro histórico. O projeto foi descontinuado e estas ofertas não estão à venda.
+
+Plataforma SaaS de gestão para sellers de marketplace (Brasil).
+Todos os preços em BRL (Real Brasileiro). Os limites de pedidos contam pedidos não cancelados no mês civil (horário de São Paulo), somando todas as contas.
+
+Os limites e recursos abaixo descrevem os termos v2 após a ativação. Consulte https://orbmetrics.example/pricing para confirmar a oferta vigente para novos cadastros.
+
+## Start
+- Preço recorrente: R$ 49,90 a cada 30 dias
+- Preço anual: R$ 538,92 por ano (10% de economia)
+- Limite: até 200 pedidos por mês
+- Ideal para: Sellers que querem sair das planilhas e ter controle real da operação
+- Funcionalidades incluídas:
+  - Dashboard geral (faturamento, pedidos, margem, saúde operacional)
+  - Análise de vendas (períodos, tendências, comparativos)
+  - Análise de produtos (SKUs, rentabilidade por produto)
+  - Lucro, custos e margem (CMV, taxas, frete consolidados)
+  - Visão básica de anúncios (métricas essenciais de Product Ads)
+  - Multicontas: Mercado Livre e Shopee
+  - Suporte humanizado
+
+## Pro
+- Preço recorrente: R$ 97,90 a cada 30 dias
+- Preço anual: R$ 998,58 por ano (15% de economia)
+- Limite: até 1.500 pedidos por mês
+- Ideal para: Sellers que otimizam performance e precisam unir operação com anúncios
+- Funcionalidades incluídas:
+  - Tudo do plano Start
+  - Métricas completas de anúncios (cliques, impressões, CTR, conversão, ROAS, rentabilidade)
+  - Gestão de campanhas Ads
+  - Gestão de promoções (criação, duplicação, acompanhamento)
+  - Gestão de fretes (monitoramento e gestão das alterações de frete)
+  - DRE financeiro
+  - Curva ABC
+  - Conexão com clientes de IA (MCP)
+- Em breve: Gestão de estoque
+- Observação: Plano mais escolhido pelos sellers
+
+## Scale
+- Preço recorrente: R$ 197,90 a cada 30 dias
+- Preço anual: R$ 1.899,84 por ano (20% de economia)
+- Limite: pedidos ilimitados
+- Ideal para: Operações maduras que precisam crescer sem limite de pedidos e com acompanhamento próximo
+- Funcionalidades incluídas:
+  - Tudo do plano Pro
+  - Gerente de contas dedicado
+  - Prioridade nos pedidos de melhoria
+  - Atendimento prioritário
+- Em breve: Agente de IA integrado
+
+## Informações gerais
+
+- Ao passar do limite de pedidos: a coleta e os dados continuam, sem cobrança extra; o acesso ao produto fica bloqueado até o mês seguinte ou até mudar de plano
+- Pagamento: Cartão de crédito ou Pix Automático pela Cakto nos planos pagos
+- Renovação: Automática a cada 30 dias ou anualmente, conforme a periodicidade escolhida
+- Cancelamento: A qualquer momento
+- Marketplaces suportados: Mercado Livre e Shopee (integração ativa); Amazon, Shein e TikTok Shop (roadmap, ainda não disponíveis para conexão)
+- Tipo de produto: Web SaaS, sem instalação necessária
+
+## Contato
+
+- Site: https://orbmetrics.example
+- Planos: https://orbmetrics.example/pricing
+- Razão social: OrbMetrics Tecnologia e Soluções
+- CNPJ: 57.510.276/0001-37

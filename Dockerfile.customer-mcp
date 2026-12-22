@@ -1,0 +1,33 @@
+FROM node:24.22.1-alpine AS builder
+WORKDIR /app
+
+# Install the monorepo workspaces and generate Prisma from the checked-in schema.
+COPY package*.json turbo.json tsconfig.base.json ./
+COPY core/package*.json ./core/
+COPY core/prisma ./core/prisma
+COPY core/prisma.config.ts ./core/
+COPY apps/customer-mcp/package*.json ./apps/customer-mcp/
+RUN DATABASE_URL="postgresql://build:build@127.0.0.1:5432/build" npm ci
+
+COPY core/src ./core/src
+COPY core/tsconfig.json ./core/
+COPY apps/customer-mcp/src ./apps/customer-mcp/src
+COPY apps/customer-mcp/tsconfig.json ./apps/customer-mcp/
+RUN npm run build:core
+RUN npm --workspace @orbmetrics/customer-mcp run build
+
+FROM node:24.22.1-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV CUSTOMER_MCP_PORT=3345
+
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/core/dist ./core/dist
+COPY --from=builder /app/core/package.json ./core/package.json
+COPY --from=builder /app/apps/customer-mcp/dist ./apps/customer-mcp/dist
+COPY --from=builder /app/apps/customer-mcp/package.json ./apps/customer-mcp/package.json
+
+USER node
+EXPOSE 3345
+CMD ["node", "apps/customer-mcp/dist/main.js"]

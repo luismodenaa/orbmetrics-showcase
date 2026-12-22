@@ -1,0 +1,3 @@
+ALTER TABLE "AdsAccountGoal" ADD COLUMN "tacosTarget" DOUBLE PRECISION;
+
+ALTER TABLE "AdsCampaignGoal" ADD COLUMN "tacosTarget" DOUBLE PRECISION;

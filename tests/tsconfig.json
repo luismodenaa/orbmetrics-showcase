@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "noEmit": true,
+    "incremental": false,
+    "types": ["node", "express", "multer"],
+    "paths": {
+      "@orbmetrics/core": ["core/src/index.ts"],
+      "@orbmetrics/core/*": ["core/src/*"],
+      "@orbmetrics/api/*": ["apps/api/src/*"],
+      "@orbmetrics/customer-mcp/*": ["apps/customer-mcp/src/*"],
+      "@orbmetrics/workers/*": ["apps/workers/src/*"]
+    }
+  },
+  "include": ["backend/**/*.ts"]
+}

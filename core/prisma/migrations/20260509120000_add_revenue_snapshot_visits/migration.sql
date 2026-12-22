@@ -1,0 +1,8 @@
+ALTER TABLE "DailyRevenueSnapshot"
+ADD COLUMN "visits" INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE "WeeklyRevenueSnapshot"
+ADD COLUMN "visits" INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE "MonthlyRevenueSnapshot"
+ADD COLUMN "visits" INTEGER NOT NULL DEFAULT 0;

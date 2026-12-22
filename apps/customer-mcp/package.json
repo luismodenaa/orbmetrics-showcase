@@ -1,0 +1,15 @@
+{
+  "name": "@orbmetrics/customer-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "build": "tsc -p tsconfig.json", "start": "node dist/main.js" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@nestjs/common": "^11.1.18",
+    "@nestjs/core": "^11.1.18",
+    "@orbmetrics/core": "1.0.0",
+    "express": "^5.2.1",
+    "reflect-metadata": "^0.2.2",
+    "zod": "^4.0.0"
+  }
+}

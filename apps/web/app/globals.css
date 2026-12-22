@@ -1,0 +1,516 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Configura dark: para usar classe .dark (next-themes) em vez de media query */
+@variant dark (&:where(.dark, .dark *));
+
+/*
+  @theme inline — Tailwind referencia var() em vez de compilar valores fixos.
+  Isso permite que :root e .dark sobrescrevam os tokens via cascade CSS normal.
+*/
+@theme inline {
+  /* ── Brand ──────────────────────────────────────────────────── */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* ── Surfaces ───────────────────────────────────────────────── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-interactive: var(--surface-interactive);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* ── Borders / Inputs ───────────────────────────────────────── */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ── Status ─────────────────────────────────────────────────── */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-chart-primary: var(--chart-primary);
+  --color-chart-positive: var(--chart-positive);
+  --color-chart-attention: var(--chart-attention);
+
+  /* ── Radii ──────────────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* ── Fonts ──────────────────────────────────────────────────── */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+/* ── Light mode (default) ───────────────────────────────────────────────── */
+:root {
+  --primary: #654ad8;
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: #765fe2;
+  --secondary-foreground: oklch(100% 0 0);
+
+  --background: #f2f1f4;
+  --foreground: #17151b;
+  --card: #ffffff;
+  --card-foreground: #17151b;
+  --surface-raised: #ffffff;
+  --surface-interactive: #f7f6f8;
+  --muted: #eceaef;
+  --muted-foreground: #625d68;
+  --accent: #ece8ff;
+  --accent-foreground: #3f2c96;
+
+  --border: #dedbe4;
+  --input: #d7d3dd;
+  --ring: #6d52e6;
+
+  --destructive: #c73545;
+  --destructive-foreground: oklch(100% 0 0);
+  --success: #167a55;
+  --success-foreground: #ffffff;
+  --warning: #9a5c00;
+  --warning-foreground: #ffffff;
+  --chart-primary: #7659ed;
+  --chart-positive: #1c8b63;
+  --chart-attention: #c87916;
+}
+
+/* ── Dark mode ──────────────────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+
+  --primary: #8f72ff;
+  --primary-foreground: #0b0812;
+  --secondary: #a28cff;
+  --secondary-foreground: #0b0812;
+  --background: #050506;
+  --foreground: #f3f1f7;
+  --card: #0b0b0e;
+  --card-foreground: #f3f1f7;
+  --surface-raised: #101014;
+  --surface-interactive: #15151a;
+  --muted: #15151a;
+  --muted-foreground: #a39eaa;
+  --accent: #201a36;
+  --accent-foreground: #d8ceff;
+  --border: #25242b;
+  --input: #302e37;
+  --ring: #9c82ff;
+  --destructive: #ff6675;
+  --destructive-foreground: #160408;
+  --success: #52c993;
+  --success-foreground: #03130d;
+  --warning: #e8a64a;
+  --warning-foreground: #160d02;
+  --chart-primary: #9c82ff;
+  --chart-positive: #55c996;
+  --chart-attention: #e6a04c;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary) 38%, transparent);
+  color: var(--foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Landing hero — brilho passando no texto (estilo referência Pay) */
+.marketing-shimmer-text {
+  background-image: linear-gradient(
+    95deg,
+    var(--primary) 0%,
+    var(--primary) 38%,
+    color-mix(in oklch, var(--primary-foreground) 92%, transparent) 48%,
+    color-mix(in oklch, var(--primary-foreground) 95%, transparent) 52%,
+    var(--primary) 62%,
+    var(--primary) 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: marketing-text-shimmer 3.2s linear infinite;
+}
+
+@keyframes marketing-text-shimmer {
+  to {
+    background-position: -140% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shimmer-text {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: unset;
+    color: var(--primary);
+  }
+}
+
+/* ── Marketing — shared landing-page utilities ─────────────────────── */
+
+.marketing-glass {
+  border: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+  background: color-mix(in oklch, var(--card) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .marketing-glass {
+  background: color-mix(in oklch, var(--card) 50%, transparent);
+  border-color: color-mix(in oklch, var(--border) 40%, transparent);
+}
+
+.marketing-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 30%,
+    color-mix(in oklch, var(--primary) 10%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.dark .marketing-hero-glow {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 30%,
+    color-mix(in oklch, var(--primary) 18%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+@keyframes marketing-glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.04); }
+}
+
+.marketing-hero-glow--animated {
+  animation: marketing-glow-pulse 6s ease-in-out infinite;
+}
+
+@keyframes marketing-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.marketing-float {
+  animation: marketing-float 6s ease-in-out infinite;
+}
+
+@keyframes marketing-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marketing-marquee-track {
+  animation: marketing-marquee 35s linear infinite;
+}
+
+.marketing-banner-glow {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 50%,
+    color-mix(in oklch, var(--primary-foreground) 18%, transparent) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  animation: marketing-banner-glow-in 1.2s ease-out forwards;
+}
+
+@keyframes marketing-banner-glow-in {
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-hero-glow--animated,
+  .marketing-float,
+  .marketing-marquee-track,
+  .marketing-banner-glow {
+    animation: none;
+  }
+
+  .marketing-hero-glow--animated {
+    opacity: 0.5;
+  }
+
+  .marketing-banner-glow {
+    opacity: 0.6;
+  }
+}
+
+/* Hero visual island — moldura premium, segue tema light/dark da LP */
+.marketing-hero-island {
+  position: relative;
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      color-mix(in oklch, var(--primary) 14%, transparent) 0%,
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      var(--card) 0%,
+      var(--muted) 55%,
+      color-mix(in oklch, var(--primary) 6%, var(--card)) 100%
+    );
+  border: 1px solid color-mix(in oklch, var(--primary) 18%, var(--border));
+  box-shadow:
+    0 20px 64px -28px color-mix(in oklch, var(--primary) 28%, transparent),
+    0 4px 16px -6px color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+
+.dark .marketing-hero-island {
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      color-mix(in oklch, var(--primary) 32%, transparent) 0%,
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      oklch(18% 0.01 285) 0%,
+      oklch(14% 0.01 285) 55%,
+      color-mix(in oklch, var(--primary) 12%, oklch(16% 0.02 285)) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 80px -24px color-mix(in oklch, var(--primary) 35%, transparent),
+    0 8px 32px -8px rgba(0, 0, 0, 0.45);
+}
+
+.marketing-hero-island__glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    ellipse 55% 45% at 72% 28%,
+    color-mix(in oklch, var(--primary) 15%, transparent) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.dark .marketing-hero-island__glow {
+  background: radial-gradient(
+    ellipse 55% 45% at 72% 28%,
+    color-mix(in oklch, var(--primary) 28%, transparent) 0%,
+    transparent 65%
+  );
+}
+
+.marketing-hero-island-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.marketing-cta-primary {
+  box-shadow: 0 8px 24px -6px rgba(91, 74, 228, 0.55);
+}
+
+.marketing-cta-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* ── OrbMetrics landing foundations ────────────────────────────────────── */
+
+.orb-public,
+.orb-landing {
+  color-scheme: dark;
+
+  --primary: #8f72ff;
+  --primary-foreground: #08080a;
+  --secondary: #b9a7ff;
+  --secondary-foreground: #08080a;
+
+  --background: #050506;
+  --foreground: #f3f1f7;
+  --card: #0b0b0e;
+  --card-foreground: #f3f1f7;
+  --muted: #121217;
+  --muted-foreground: #898590;
+
+  --border: #25242b;
+  --input: #1b1a20;
+  --ring: #9c82ff;
+
+  --destructive: #ef6c7b;
+  --destructive-foreground: #fff7f8;
+
+  background-color: var(--background);
+  color: var(--foreground);
+  isolation: isolate;
+}
+
+.orb-public ::selection,
+.orb-landing ::selection {
+  background: rgba(156, 124, 255, 0.32);
+  color: #ffffff;
+}
+
+/* Public/auth surfaces share the landing language without leaking into the app. */
+.orb-auth-panel {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(126, 87, 255, 0.08), transparent 28%),
+    #050506;
+}
+
+.orb-auth-form [data-slot="input"] {
+  min-height: 48px;
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.035);
+  padding-inline: 14px;
+  color: #f7f5fa;
+}
+
+.orb-auth-form [data-slot="input"]::placeholder {
+  color: rgba(243, 241, 247, 0.34);
+}
+
+.orb-auth-form [data-slot="input"]:focus-visible {
+  border-color: rgba(167, 139, 250, 0.72);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.orb-auth-form [data-slot="button"] {
+  min-height: 48px;
+  border-radius: 12px;
+  padding-inline: 16px;
+}
+
+.orb-editorial-surface {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(126, 87, 255, 0.11), transparent 28rem),
+    #050506;
+}
+
+.orb-ambient-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 17%, rgba(127, 88, 255, 0.18), transparent 25%),
+    radial-gradient(circle at 17% 42%, rgba(101, 68, 202, 0.1), transparent 24%),
+    radial-gradient(circle at 84% 44%, rgba(228, 109, 183, 0.07), transparent 21%);
+  mask-image: linear-gradient(to bottom, black 0%, black 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 68%, transparent 100%);
+}
+
+.orb-hero-copy {
+  animation: orb-hero-copy-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes orb-hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-hero-copy {
+    animation: none;
+  }
+
+  .orb-landing *,
+  .orb-landing *::before,
+  .orb-landing *::after,
+  .orb-public *,
+  .orb-public *::before,
+  .orb-public *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sonner: Tailwind preflight zera fundo de <button> — evita “quadrado vazio” no close */
+[data-sonner-toast] [data-close-button] {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+  background-color: var(--muted);
+  border-color: var(--border);
+}
+
+[data-sonner-toast] [data-close-button] svg {
+  width: 12px;
+  height: 12px;
+}

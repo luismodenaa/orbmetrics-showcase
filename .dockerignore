@@ -1,0 +1,15 @@
+**/.next
+**/dist
+**/node_modules
+**/.env*
+**/coverage
+**/*.log
+
+# Docs e configs locais
+docs/
+.git/
+.github/
+*.md
+deploy.sh
+docker-compose.yml
+docker-compose.prod.yml

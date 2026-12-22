@@ -1,0 +1,35 @@
+x-default-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: orbmetrics_postgres
+    environment:
+      POSTGRES_USER: orbmetrics
+      POSTGRES_PASSWORD: orbmetrics123
+      POSTGRES_DB: orbmetrics_db
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    container_name: orbmetrics_redis
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    logging: *default-logging
+
+volumes:
+  pgdata:
+  redisdata:

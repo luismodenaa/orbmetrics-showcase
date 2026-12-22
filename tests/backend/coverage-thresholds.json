@@ -1,0 +1,26 @@
+{
+  "core": {
+    "statements": 90,
+    "branches": 90,
+    "functions": 90,
+    "lines": 90
+  },
+  "api": {
+    "statements": 43.365546,
+    "branches": 12.319538,
+    "functions": 29.072681,
+    "lines": 43.454271
+  },
+  "workers": {
+    "statements": 31.005859,
+    "branches": 14.239656,
+    "functions": 24.553571,
+    "lines": 29.666924
+  },
+  "global": {
+    "statements": 52.587796,
+    "branches": 34.828266,
+    "functions": 44.542843,
+    "lines": 52.437295
+  }
+}

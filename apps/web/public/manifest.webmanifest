@@ -1,0 +1,77 @@
+{
+  "id": "/dashboard",
+  "name": "OrbMetrics",
+  "short_name": "OrbMetrics",
+  "description": "Dashboard unificada para sellers de marketplace acompanharem vendas, lucro e anuncios.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/login?next=/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#161616",
+  "theme_color": "#635BFF",
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/orb-black-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/orb-black-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/orb-black-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Abrir a visao geral da operacao.",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "/icons/orb-black-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Vendas",
+      "short_name": "Vendas",
+      "description": "Abrir metricas de vendas.",
+      "url": "/dashboard/vendas",
+      "icons": [
+        {
+          "src": "/icons/orb-black-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "short_name": "Produtos",
+      "description": "Abrir gestao e analise de produtos.",
+      "url": "/dashboard/products",
+      "icons": [
+        {
+          "src": "/icons/orb-black-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

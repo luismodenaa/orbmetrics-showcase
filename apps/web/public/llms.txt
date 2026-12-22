@@ -1,0 +1,63 @@
+# OrbMetrics
+
+Registro histórico. O projeto foi descontinuado e estas ofertas não estão à venda.
+
+> OrbMetrics é uma plataforma SaaS de gestão para vendedores de marketplaces brasileiros. Centraliza vendas, lucro real, publicidade, promoções e análise de produtos em uma dashboard unificada.
+
+OrbMetrics resolve o problema de sellers que operam em marketplaces como Mercado Livre com dados fragmentados entre planilhas, painéis nativos e ferramentas isoladas. A plataforma conecta diretamente à API do marketplace e processa os dados automaticamente, entregando margem real e métricas de anúncios em um único painel.
+
+## Páginas principais
+
+- [Landing Page](https://orbmetrics.example/) — Visão geral do produto, funcionalidades e proposta de valor
+- [Planos e Preços](https://orbmetrics.example/pricing) — Compare as opções disponíveis para novos cadastros
+- [Guias educativos](https://orbmetrics.example/guias) — Hub de conteúdo para sellers de marketplace
+
+## Guias educativos (SEO / aprendizado)
+
+- [Como calcular lucro e margem real no Mercado Livre](https://orbmetrics.example/guias/como-calcular-lucro-mercado-livre)
+- [Como controlar campanhas de Product Ads no Mercado Livre](https://orbmetrics.example/guias/como-controlar-campanhas-product-ads)
+- [Como saber se seus anúncios estão dando retorno (ROI)](https://orbmetrics.example/guias/como-saber-se-anuncios-dao-retorno)
+- [Como sair das planilhas e controlar vendas no marketplace](https://orbmetrics.example/guias/como-substituir-planilha-controle-vendas)
+- [Como analisar quais produtos realmente dão lucro](https://orbmetrics.example/guias/como-analisar-produtos-que-dao-lucro)
+- [O que é ROAS, ACOS, ROI e outras métricas de marketing](https://orbmetrics.example/guias/glossario-metricas-marketing-marketplace)
+
+## Funcionalidades principais
+
+- Dashboard unificada: faturamento, pedidos, margem e saúde da operação em tempo real
+- Análise de vendas: períodos, produtos, contas e tendências
+- Análise de produtos: curva ABC, SKUs que puxam resultado vs drenam margem
+- Métricas de anúncios: cliques, impressões, CTR, conversão e rentabilidade (Product Ads)
+- Gestão de custos: CMV, taxas, frete e margem consolidados
+- Central de promoções: campanhas, cupons e carrinhos abandonados
+- DRE financeiro e Curva ABC nos planos Pro e Scale
+
+## Marketplaces suportados
+
+- Mercado Livre (integração ativa: OAuth oficial, pedidos, produtos, SKUs, custos, Product Ads, promoções e dashboards)
+- Shopee (integração ativa: OAuth oficial, pedidos e produtos sincronizados)
+- Amazon, Shein e TikTok Shop (roadmap, ainda não disponíveis para conexão)
+
+## Dados da empresa
+
+- Razão social: OrbMetrics Tecnologia e Soluções
+- CNPJ: 57.510.276/0001-37
+
+## Planos
+
+Os limites e recursos dos planos pagos abaixo se aplicam aos termos v2 após a ativação.
+
+- Start: R$ 49,90/mês, até 200 pedidos/mês — Dashboard, análise de vendas e produtos, lucro e margem, multicontas Mercado Livre e Shopee
+- Pro: R$ 97,90/mês, até 1.500 pedidos/mês — Tudo do Start + métricas completas de anúncios, campanhas Ads, promoções, fretes, DRE financeiro e Curva ABC (gestão de estoque em breve)
+- Scale: R$ 197,90/mês, pedidos ilimitados — Tudo do Pro + gerente de contas dedicado e atendimento prioritário (agente de IA integrado em breve)
+
+## Público-alvo
+
+Sellers de marketplace, especialmente Mercado Livre e Shopee, que vendem em volume e precisam de controle operacional além do que o painel nativo oferece. Desde sellers em crescimento até operações maduras com múltiplas contas.
+
+## Status
+
+Consulte a página de planos para confirmar a oferta vigente para novos cadastros.
+
+## Sitemap
+
+- https://orbmetrics.example/sitemap.xml

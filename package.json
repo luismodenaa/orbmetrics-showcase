@@ -1,0 +1,58 @@
+{
+  "name": "orbmetrics",
+  "private": true,
+  "packageManager": "npm@11.8.0",
+  "workspaces": [
+    "apps/*",
+    "core"
+  ],
+  "scripts": {
+    "test": "npm run test:backend:fast",
+    "test:backend": "node tests/run-backend.cjs --suite all --scope all",
+    "test:backend:fast": "npm run test:backend:typecheck && node tests/run-backend.cjs --suite fast --scope all",
+    "test:backend:integration": "node tests/run-backend.cjs --suite integration --scope all",
+    "test:backend:integration:local": "node tests/run-integration-local.cjs",
+    "test:backend:typecheck": "tsc -p tests/tsconfig.json --noEmit",
+    "test:backend:coverage": "node tests/run-coverage.cjs --suite fast --scope all",
+    "test:backend:coverage:check": "node tests/run-coverage.cjs --check --suite fast --scope all",
+    "test:web": "npm --workspace @orbmetrics/web test",
+    "test:web:coverage": "npm --workspace @orbmetrics/web run test:coverage",
+    "test:critical": "npm run test:backend:fast",
+    "test:critical:fast": "npm run test:backend:fast",
+    "test:critical:typecheck": "npm run test:backend:typecheck",
+    "build:core": "turbo build --filter=@orbmetrics/core",
+    "build:api": "turbo build --filter=@orbmetrics/api",
+    "build:workers": "turbo build --filter=@orbmetrics/workers",
+    "build:crawler": "turbo build --filter=@orbmetrics/crawler",
+    "build:web": "turbo build --filter=@orbmetrics/web",
+    "build": "turbo build",
+    "dev": "turbo dev --filter=@orbmetrics/api --filter=@orbmetrics/web",
+    "dev:full": "turbo dev --filter=@orbmetrics/api --filter=@orbmetrics/web --filter=@orbmetrics/workers",
+    "dev:api": "turbo dev --filter=@orbmetrics/api",
+    "dev:workers": "turbo dev --filter=@orbmetrics/workers",
+    "dev:web": "turbo dev --filter=@orbmetrics/web",
+    "db:migrate": "npm --workspace @orbmetrics/core exec -- prisma migrate deploy",
+    "db:migrate:dev": "npm --workspace @orbmetrics/core exec -- prisma migrate dev"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "husky": "^9.1.7",
+    "nyc": "^17.1.0",
+    "tailwindcss": "^4.2.2",
+    "turbo": "latest",
+    "tw-animate-css": "^1.4.0"
+  },
+  "dependencies": {
+    "@nestjs/throttler": "^6.5.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.218.0",
+    "@opentelemetry/resources": "^2.7.1",
+    "@opentelemetry/sdk-logs": "^0.218.0",
+    "@sentry/nestjs": "^10.46.0",
+    "@sentry/profiling-node": "^10.46.0",
+    "exceljs": "^4.4.0",
+    "helmet": "^8.1.0",
+    "posthog-node": "^5.34.2",
+    "prisma": "^7.7.0",
+    "xlsx": "^0.18.5"
+  }
+}
